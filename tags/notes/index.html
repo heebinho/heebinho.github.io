@@ -1,33 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notes</title>
+    <meta name="color-scheme" content="dark light"><title>Notes | renatoheeb.com</title>
+    <meta name="description" content="All posts tagged “notes”">
+    <link rel="canonical" href="https://renatoheeb.com/tags/notes/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Notes | renatoheeb.com">
+    <meta property="og:description" content="All posts tagged “notes”">
+    <meta property="og:url" content="https://renatoheeb.com/tags/notes/">
+    <meta property="og:site_name" content="renatoheeb.com">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="/assets/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="/assets/favicon/site.webmanifest">
     <link rel="stylesheet" type="text/css" href="/assets/main.css">
-    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Feed">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="renatoheeb.com Atom Feed">
+    <link rel="alternate" type="application/feed+json" href="/feed.json" title="renatoheeb.com JSON Feed">
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="LLMs.txt">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/fontawesome.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/brands.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/solid.min.css">
     
-    <link rel="stylesheet" type="text/css" href="/assets/highlight/styles/ascetic.css">
+    <link rel="stylesheet" type="text/css" id="hljs-theme" href="/assets/highlight/styles/tokyo-night-dark.min.css">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            var hljsLink = document.getElementById('hljs-theme');
+            if (hljsLink) hljsLink.href = '/assets/highlight/styles/ascetic.css';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script src="/assets/highlight/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://renatoheeb.com/#person",
+      "name": "Renato Heeb",
+      "url": "https://renatoheeb.com/about/",
+      "jobTitle": "Software Entwickler & Wirtschaftsinformatiker",
+      "sameAs": [
+        "https://mstdn.social/@heebelcraft",
+        "https://github.com/heebinho",
+        "https://bookwyrm.social/user/heebinho",
+        "https://www.strava.com/athletes/heebinho"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://renatoheeb.com/#website",
+      "url": "https://renatoheeb.com/",
+      "name": "renatoheeb.com",
+      "description": "From time to time I'll share some impressions and other unpredictable gems 💎",
+      "author": {
+        "@id": "https://renatoheeb.com/#person"
+      }
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     
           <header class="header">
         <div class="header__content">
-          <h1 class="site-title-lowercase">
-            <a href="/">
-              renatoheeb.com
-            </a>
-          </h1>
+          
+            <p class="site-title-lowercase">
+              <a href="/">renatoheeb.com</a>
+            </p>
+          
 
           
             <nav class="nav">
@@ -66,6 +117,11 @@
                     <a href="/about/">About</a>
                   </li>
                 
+                <li class="nav-item">
+                  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                  </button>
+                </li>
               </ul>
             </nav>
 
@@ -80,7 +136,7 @@
 <ul class="post-list">
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2022-12-12">
             12 December 2022
@@ -98,19 +154,13 @@
         <a href="/blog/posts/tech/drush/">Drush</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="drush-setup" tabindex="-1">Drush Setup</h2>
-<pre><code>vendor/bin/drush --version
-ddev drush describe
+      <p class="post-list__excerpt">Drush Setup vendor/bin/drush --version ddev drush describe Drush functional $ drush status Modules $ drush pm:list $ drush pm:list --filter &quot;Date&quot; # uninstall module $ drush pmu...</p>
 
-</code></pre>
-<h2 id="drush-functional" tabindex="-1">Drush functional</h2>
-<pre><code>$...<p></p>
-
-      <a class="post-list__read-more" href="/blog/posts/tech/drush/">read article</a>
-    </code></pre></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/drush/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2023-04-15">
             15 April 2023
@@ -128,16 +178,13 @@ ddev drush describe
         <a href="/blog/posts/tech/powershell/">Powershell</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Terminals are a fast and elegant way to manage your system.
-But who can remember all the commands and switches?
-These are notes to my future self.</p>
-<h2 id="install-%26-upgrade" ...<="" p="">
+      <p class="post-list__excerpt">Terminals are a fast and elegant way to manage your system. But who can remember all the commands and switches? These are notes to my future self. Install &amp; Upgrade winget install --id...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/powershell/">read article</a>
-    </h2></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/powershell/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-02-26">
             26 February 2024
@@ -155,15 +202,13 @@ These are notes to my future self.</p>
         <a href="/blog/posts/tech/composer/">Composer 🎺</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="installation" tabindex="-1">Installation</h2>
-<p><a href="https://getcomposer.org/doc/00-intro.md#installation-linux-unix-macos">getcomposer.org</a></p>
-<h2 id="installation-windows" ...<="" p="">
+      <p class="post-list__excerpt">Installation getcomposer.org Installation Windows Windows Installer &gt; $Env:Path &gt; php -version C:\php\php-8.2.16; C:\Users\renato\AppData\Roaming\Composer\vendor\bin; Usage &gt; composer -V &gt;...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/composer/">read article</a>
-    </h2></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/composer/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-02-26">
             26 February 2024
@@ -181,17 +226,13 @@ These are notes to my future self.</p>
         <a href="/blog/posts/tech/phpunit/">PHPUnit 🟢🔴</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="installation" tabindex="-1">Installation</h2>
-<pre><code>&gt; composer require --dev phpunit/phpunit ^11
-&gt; .\vendor\bin\phpunit --version 
-</code></pre>
-<p>Powershell on...</p>
+      <p class="post-list__excerpt">Installation &gt; composer require --dev phpunit/phpunit ^11 &gt; .\vendor\bin\phpunit --version Powershell on Windows: &gt; composer require --dev phpunit/phpunit ^^^^11 Usage &lt;?php declare...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/phpunit/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/tech/phpunit/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-02-26">
             26 February 2024
@@ -209,16 +250,13 @@ These are notes to my future self.</p>
         <a href="/blog/posts/tech/wsl/">WSL</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="installation" tabindex="-1">Installation</h2>
-<p><a href="https://learn.microsoft.com/en-us/windows/wsl/install">Install</a></p>
-<h2 id="usage" tabindex="-1">Usage</h2>
-<pre><code>&gt; wsl...<p></p>
+      <p class="post-list__excerpt">Installation Install Usage &gt; wsl --list --online &gt; wsl --install -d Ubuntu-22.04 &gt; wsl -d Ubuntu-22.04 Windows mount /mnt/c/Users/[Username] Troubleshoot Error code:...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/wsl/">read article</a>
-    </code></pre></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/wsl/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-02-28">
             28 February 2024
@@ -236,16 +274,13 @@ These are notes to my future self.</p>
         <a href="/blog/posts/tech/phpbrew/">PHPBrew</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="requirements" tabindex="-1">Requirements</h2>
-<p><a href="https://github.com/phpbrew/phpbrew/wiki/Requirement">Requirements</a> (Ubuntu 22.04)</p>
-<pre><code>$ sudo apt-get install \
- ...<p></p>
+      <p class="post-list__excerpt">Requirements Requirements (Ubuntu 22.04) $ sudo apt-get install \ build-essential \ libbz2-dev \ libreadline-dev \ libsqlite3-dev \ libcurl4-gnutls-dev \ libzip-dev \ libssl-dev \ libxml2-dev \...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/phpbrew/">read article</a>
-    </code></pre></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/phpbrew/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-04-22">
             22 April 2024
@@ -263,18 +298,13 @@ These are notes to my future self.</p>
         <a href="/blog/posts/tech/nvm/">nvm</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="installation" tabindex="-1">Installation</h2>
-<pre><code>brew install nvm 
-mkdir ~/.nvm  
-</code></pre>
-<p>Add the following to your desired shell configuration file.<br>
-E.g. to ~/.bashrc...</p>
+      <p class="post-list__excerpt">Installation brew install nvm mkdir ~/.nvm Add the following to your desired shell configuration file. E.g. to ~/.bashrc (sourced in interactive non login shells) export NVM_DIR=&quot;$HOME/.nvm&quot;...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/nvm/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/tech/nvm/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-08-25">
             25 August 2024
@@ -292,16 +322,13 @@ E.g. to ~/.bashrc...</p>
         <a href="/blog/posts/tech/npm/">npm</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="installation" tabindex="-1">Installation</h2>
-<p>Windows see <a href="https://nodejs.org/en/download/package-manager">node.js</a></p>
-<p>Linux see <a href="../nvm">nvm</a></p>
-<pre><code...< p="">
+      <p class="post-list__excerpt">Installation Windows see node.js Linux see nvm node -v # v20.17.0 npm -v # 10.8.2 Install npm install @11ty/eleventy@beta npm install @11ty/eleventy-upgrade-help@3 The misterious update Identify out...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/npm/">read article</a>
-    </code...<></pre></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/npm/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-10-13">
             13 October 2024
@@ -319,16 +346,13 @@ E.g. to ~/.bashrc...</p>
         <a href="/blog/posts/tech/fedora/">Fedora</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="get-fedora" tabindex="-1">Get Fedora</h2>
-<p><a href="https://fedoraproject.org/en/workstation/download">download</a></p>
-<ul>
-<li>Use Fedora Media Writer, to write an iso to a...<p></p>
+      <p class="post-list__excerpt">Get Fedora download Use Fedora Media Writer, to write an iso to a usb-stick Boot Live System, Install Keygen ssh-keygen -t rsa -b 4096 Problem: System suspends after 15 minutes Allthough connected via...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/fedora/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/tech/fedora/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-10-18">
             18 October 2024
@@ -346,17 +370,13 @@ E.g. to ~/.bashrc...</p>
         <a href="/blog/posts/tech/chromebook/">Chromebook</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="system" tabindex="-1">System</h2>
-<h2 id="delete-key" tabindex="-1">Delete key</h2>
-<p>Launcher + Backspace</p>
-<pre><code>
-sudo apt-get install gnome-software...<p></p>
+      <p class="post-list__excerpt">System Delete key Launcher + Backspace sudo apt-get install gnome-software gnome-packagekit Links &amp; Referenzen linux suspend-fix</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/chromebook/">read article</a>
-    </code></pre></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/chromebook/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2025-12-05">
             5 December 2025
@@ -374,14 +394,13 @@ sudo apt-get install gnome-software...<p></p>
         <a href="/blog/posts/tech/drupal_default_content/">Drupal module default_content</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Content von einem Backup in ein Live-System zu übertragen sollte mit Drupal einfach sein. In der Praxis aber doch ein Aufwand der nicht zu unterschätzen ist.</p>
-<h2...< p="">
+      <p class="post-list__excerpt">Content von einem Backup in ein Live-System zu übertragen sollte mit Drupal einfach sein. In der Praxis aber doch ein Aufwand der nicht zu unterschätzen ist. Backup &amp; Local dev environment Zuerst...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/drupal_default_content/">read article</a>
-    </h2...<></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/drupal_default_content/">Read article →</a>
+    </li>
   
 </ul>
-      </li></ul></main>
+      </main>
           <footer class="footer">
         <div class="footer__content">
 

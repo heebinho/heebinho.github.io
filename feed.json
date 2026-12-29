@@ -1,0 +1,823 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "renatoheeb.com",
+  "home_page_url": "https://renatoheeb.com/",
+  "feed_url": "https://renatoheeb.com/feed.json",
+  "description": "From time to time I'll share some impressions and other unpredictable gems 💎",
+  "authors": [
+    {
+      "name": "Renato Heeb",
+      "url": "https://renatoheeb.com/about/"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://renatoheeb.com/blog/posts/diy/rancilio/",
+      "url": "https://renatoheeb.com/blog/posts/diy/rancilio/",
+      "title": "Rancilio Silvia Rebuild",
+      "content_text": "Vor Kurzem konnte ich eine gebrauchte Rancilio Silvia auf Tutti für 250 Franken kaufen.\nDer Haken daran: eine schlecht gewartete Maschine mit viel Rost und Kalk.\nAllerdings die ideale Ausgangsbasis für einen Gaggimate-Umbau. Der Rebuild/Umbau gestaltete sich aufwendiger als gedacht, das Ergebnis ist jedoch top.\n\n<a href=\"https://photos.app.goo.gl/XyPnW23JSv5QJScYA\" target=\"_blank\">\n<img alt=\"A \" src=\"/assets/img/Rancilio-parts.jpg\">\nRancilio Silvia & Gaggimate\n</a>\n\nNun der schwierige Part - guata Kaffi. 😅\n\n<video controls width=\"640\" height=\"360\">\n  <source src=\"/assets/videos/21-replay-legend.webm\" type=\"video/webm\">\n  Your browser does not support the video tag.\n</video>\n\n<!-- Crafted with🤌 in Italy by Caffinnova S.r.l. -->",
+      "date_published": "2026-08-14T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/diy/rancilio.md"
+      },
+      "summary": "Rancilio Silvia rebuild mit Gaggimate pro mod",
+      "tags": [
+        "diy"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/america/fwc-2026/",
+      "url": "https://renatoheeb.com/blog/posts/travel/america/fwc-2026/",
+      "title": "Football WC 2026",
+      "content_text": "Ein Roadtrip von San Francisco nach Vancouver, zwei Spiele der Nati und viele Erlebnisse auf dem Weg.\nDie Redwoods bestaunen in den Redwood National and State Parks.\nDie Dünen von Oregon mit Quads erklimmen.\nHiken auf dem Skyline trail des Mt. Rainier.\nPortlands Craft Brewerys und Pods mit dem Bike erkunden.\nSeattle während des WC erleben.\n\nDie Bilder dazu:\n\n<a href=\"https://photos.app.goo.gl/351RCbxuWputoivB8\" target=\"_blank\">\n<img alt=\"A \" src=\"/assets/img/ggb.jpg\">\nAlbum FWC 2026\n</a>",
+      "date_published": "2026-06-16T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/america/fwc-2026.md"
+      },
+      "summary": "Football WC 2026 USA & Canada",
+      "tags": [
+        "travel",
+        "country"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/thailand/ko-phangan/",
+      "url": "https://renatoheeb.com/blog/posts/travel/thailand/ko-phangan/",
+      "title": "Ko Samui & Ko Phangan 2026",
+      "content_text": "Ein paar Eindrücke aus Ko Samui und Ko Phangan.  \nImmer noch schön.  \nImmer noch herzlich.  \nBusy. \nBusy. \nBusy.   \n\n<a href=\"https://photos.app.goo.gl/dVapxLs7GZS5UDdr8\" target=\"_blank\">\n<img alt=\"A palm at a beach\" src=\"/assets/img/palm.jpg\">\nAlbum Thailand 2026\n</a>",
+      "date_published": "2026-02-23T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/thailand/ko-phangan.md"
+      },
+      "summary": "Via Samui to Ko Phangan and Back",
+      "tags": [
+        "travel",
+        "country"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/drupal_default_content/",
+      "url": "https://renatoheeb.com/blog/posts/tech/drupal_default_content/",
+      "title": "Drupal module default_content",
+      "content_text": "Content von einem Backup in ein Live-System zu übertragen sollte mit Drupal einfach sein. In der Praxis aber doch ein Aufwand der nicht zu unterschätzen ist.\n\n## Backup & Local dev environment\nZuerst geht es darum das Backup ausfindig zu machen und in einer lokalen Entwicklungsumgebung zum Laufen zu bringen. Ein Task der seine Tücken haben kann; mit ddev, ssh und git kommt man aber sein Ziel. Details dazu ggf. mal in einer separaten Note.\n\n## Modul Default content\n\nWie üblich kann das Drupal von Haus aus nicht, was fragwürdig ist ... oder ich habe schlicht nicht gesehen wie. Mein Recherchen hielten sich auch in Grenzen. Mein Glück versuchte ich mit dem Modul Default content.\n\nModul installation und export einer Node:\n```\nddev composer require drupal/default_content\nddev drush en default_content\nddev drush dcer node 39406 --folder=content\n\nsudo dnf install jpegoptim\n```\n\nNatürlich hat das nicht auf Anhieb geklappt.\nMan benötigt ein paar Packages und muss den Pfad zu GraphicsMagick in Drupal setzen:\n```\nsudo dnf install GraphicsMagick\nsudo dnf install jpegoptim\nwhich gm\n#/usr/bin/gm\n```\nDen Pfad setzt man in /admin/config/media/image-toolkit\n\n## Import\nFür den Import habe ich kein Drush (Drupal shell)-Kommando gesehen. Die Idee scheint zu sein den Content (die .yml-Files) in ein Modul zu verpacken und das Modul zu installieren.\nDer export hat ein Sammelsurium von yml-files ausgespuckt; diejenigen die man benötigt pack man in ein neuen Modul in den Ordner content.\nAlso beispielsweise:\n\n```\nweb/modules/migration/backup_module/content/node/45f14f57-ea72-4b5b-8510-92ac8e205a38.yml\n```\nDanach wird das Modul installiert.\n\n## Fazit\nHat funktioniert, war aber umständlich obwohl ich grundsätzlich gut vorbereitet war.\nVermutlich gibt es einfachere Varianten.\n\n## Links & Referenzen  \n[download]  \n\n[Default Content]: https://www.drupal.org/project/default_content",
+      "date_published": "2025-12-05T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/drupal_default_content.md"
+      },
+      "summary": "Drupal notes",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/greek/greece/",
+      "url": "https://renatoheeb.com/blog/posts/travel/greek/greece/",
+      "title": "Greece 2025",
+      "content_text": "Eine Woche Erholung in Griechenland - ein paar Eindrücke aus\n\n## Aegina & Athens\n\n<a href=\"https://photos.app.goo.gl/kZhfZtE9mYH15f1XA\"><img src=\"https://i.ibb.co/990wf5M6/Aegina-umbrellas-web.jpg\" alt=\"Agra\" border=\"0\"></a>",
+      "date_published": "2025-09-11T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/greek/greece.md"
+      },
+      "summary": "Greece 2025",
+      "tags": [
+        "travel",
+        "country"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/greek/greek-history/",
+      "url": "https://renatoheeb.com/blog/posts/travel/greek/greek-history/",
+      "title": "Greek history",
+      "content_text": "Eine Woche Griechenland; die Vorbereitung und Auseinandersetzung mit der griechischen Geschichte darf nicht fehlen.\n\n## Zeitgeschichte\n\n<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/episode/2e4FJmfTKOA45unnaivvH3?utm_source=generator&theme=0\" width=\"100%\" height=\"152\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\n\n## Antike\n\n<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/episode/4c3nYuoi2Y55RLydBcRCCG?utm_source=generator&theme=0\" width=\"100%\" height=\"152\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\n\n<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/episode/6MdqGht9q13cDOyshsCq0o?utm_source=generator&theme=0\" width=\"100%\" height=\"152\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\n\n<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/album/77dlsrxVjlovWDpTwKp0EK?utm_source=generator\" width=\"100%\" height=\"152\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\n\n## Delphi\n\n<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/episode/4xqYMJFUUji7Vy8aweiOkT?utm_source=generator&theme=0\" width=\"100%\" height=\"152\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\n\n## Sparta\n\n<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/episode/7tmLUqBTWJY8qQ9h4ftGRE?utm_source=generator&theme=0\" width=\"100%\" height=\"152\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\n\n<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/episode/0dnOnh9aMjXh62OFZVIezu?utm_source=generator&theme=0\" width=\"100%\" height=\"152\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\n\n## Troja\n\n<iframe style=\"border-radius:12px\" src=\"https://open.spotify.com/embed/episode/1NYkkpDLPyovYca9BuNH4s?utm_source=generator&theme=0\" width=\"100%\" height=\"152\" frameBorder=\"0\" allowfullscreen=\"\" allow=\"autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture\" loading=\"lazy\"></iframe>\n\n## Maps\n\n[Athens](https://santorinidave.com/athens-map)\n\n## Sightseeing\n\nSunset at [Mount Lycabettus](https://whyathens.com/lycabettus-hill/)  \nAkropolis [(Parthenon, ...)](https://www.acropolis-tickets.com/de/acropolis-parthenon-greece/)\nDelphi & Wanderung [Mount Parnassus](https://theplanetgreece.com/mount-parnassus-vargiani-and-nymph-cave/)",
+      "date_published": "2025-08-04T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/greek/greek-history.md"
+      },
+      "summary": "Greek history podcast's",
+      "tags": [
+        "travel",
+        "country"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/philippines/",
+      "url": "https://renatoheeb.com/blog/posts/travel/philippines/",
+      "title": "Philippines",
+      "content_text": "Nach Indien bieten die Philippinen einen relaxteren Vibe. \nMit dem Roller lassen sich die Inseln einfach erkunden.\nTraumstrände und gutes Essen?\n\n## Siquijor Island\n\nLost paradise\n\n<a href=\"https://photos.app.goo.gl/xfez2JsP3JEuG98s6\"><img src=\"https://i.ibb.co/KDZw2XH/Siquijor-web.jpg\" alt=\"Delhi\" border=\"0\"></a>\n\n## Bantayan Island\n\nHidden gem\n\n<a href=\"https://photos.app.goo.gl/vLkZDz1qLsF9Sqcn6\">\n<img src=\"https://i.ibb.co/sjYX1wT/Bantayan-web.jpg\" alt=\"Bantayan-web\" border=\"0\">\n</a>\n\n## Boracay Island\n\nLittle Korea\n\n<a href=\"https://photos.app.goo.gl/uc2EyaRmCmQzEbAMA\">\n<img src=\"https://i.ibb.co/6Dtncpq/Boracay-web.jpg\" alt=\"Boracay-web\" border=\"0\">\n</a>",
+      "date_published": "2024-11-16T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/philippines.md"
+      },
+      "summary": "Oy",
+      "tags": [
+        "travel",
+        "country"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/india/",
+      "url": "https://renatoheeb.com/blog/posts/travel/india/",
+      "title": "India",
+      "content_text": "Während zwei Wochen viel neues gesehen und gelernt. \nGut gegessen und den Verkehr (üb)erlebt.\nUnzählige Scammer abgewehrt und dabei (meist) freundlich geblieben.\nNun aber happy weiterzuziehen - next Philippines.\n\n## Delhi (दिल्ली)\n\n History and chaos.\n\n<a href=\"https://photos.app.goo.gl/zrBZHzKyAkL7X9YF9\"><img src=\"https://i.ibb.co/C767KtN/Delhi-web.jpg\" alt=\"Delhi\" border=\"0\"></a>\n\n## Agra (जयपुर)\n\n Taj mahal & co.\n\n<a href=\"https://photos.app.goo.gl/NUCWJYZdTrdPGC4s9\"><img src=\"https://i.ibb.co/CpKcrV9z/Agra-web.jpg\" alt=\"Agra\" border=\"0\"></a>\n\n## Jaipur (जयगढ़ दुर्ग)\n\nPink city.\n\n<a href=\"https://photos.app.goo.gl/8Dzo8KoJknUpAMYKA\"><img src=\"https://i.ibb.co/CHPX9qG/Jaipur-web.jpg\" alt=\"Jaipur\" border=\"0\"></a>\n\n## Pushkar (पुष्कर)\n\nCamel fair.\n<a href=\"https://photos.app.goo.gl/1ibwYtuWDyH37Buc7\"><img src=\"https://i.ibb.co/SnRCQ22/Pushkar-web.jpg\" alt=\"Pushkar\" border=\"0\"></a>\n\n## Udaipur (उदयपुर)\n\n<a href=\"https://photos.app.goo.gl/mbdiT9rztWtf251e6\">\n<img src=\"https://i.ibb.co/cvJczpD/Udaipur-web.jpg\" alt=\"Udaipur\" border=\"0\">\n</a>\n\n## Mumbai (मुम्बई)\n\nZug fahren in Mumbai ist ein Erlebnis.  \n<a href=\"https://photos.app.goo.gl/G3fmVS5b5CKaAVFVA\">\n<img src=\"https://i.ibb.co/QfgTYwH/Mumbai-web.jpg\" alt=\"Udaipur\" border=\"0\">\n</a>",
+      "date_published": "2024-10-31T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/india.md"
+      },
+      "summary": "Namaste",
+      "tags": [
+        "travel",
+        "country"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/chromebook/",
+      "url": "https://renatoheeb.com/blog/posts/tech/chromebook/",
+      "title": "Chromebook",
+      "content_text": "## System\n\n## Delete key\n\nLauncher + Backspace\n\n```\n\nsudo apt-get install gnome-software gnome-packagekit\n\n```\n\n## Links & Referenzen  \n[linux]  \n[suspend-fix]  \n\n[linux]: https://medium.com/@jeffrey.cardillo/using-intellij-and-other-linux-apps-on-your-chromebook-51fd7fadb9db  \n[suspend-fix]:  https://discussion.fedoraproject.org/t/gnome-suspends-after-15-minutes-of-user-inactivity-even-on-ac-power/79801",
+      "date_published": "2024-10-18T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/chromebook.md"
+      },
+      "summary": "Lenovo Ideapad slime 3",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/fedora/",
+      "url": "https://renatoheeb.com/blog/posts/tech/fedora/",
+      "title": "Fedora",
+      "content_text": "## Get Fedora\n[download]\n\n- Use Fedora Media Writer, to write an iso to a usb-stick\n- Boot Live System, Install\n\n## Keygen\n\n```\nssh-keygen -t rsa -b 4096\n```\n\n## Problem: System suspends after 15 minutes\nAllthough connected via ssh the system suspends after 15 minutes\n\n```\nBroadcast message from gdm@powercube on tty1 (Sun 2024-10-13 12:45:58 CEST):\n\nThe system will suspend now!\n```\n\nFix\n```\nsudo -u gdm dbus-run-session gsettings list-recursively org.gnome.settings-daemon.plugins.power | grep sleep # Show relevant settings\n\nsudo -u gdm dbus-run-session gsettings set org.gnome.settings-daemon.plugins.power sleep-inactive-ac-timeout 1800 # In seconds | O disabled\n\n```\n[suspend-fix]  \n\n## Links & Referenzen  \n[download]  \n[suspend-fix]  \n\n[download]: https://fedoraproject.org/en/workstation/download  \n[suspend-fix]:  https://discussion.fedoraproject.org/t/gnome-suspends-after-15-minutes-of-user-inactivity-even-on-ac-power/79801",
+      "date_published": "2024-10-13T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/fedora.md"
+      },
+      "summary": "Fedora notes",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/npm/",
+      "url": "https://renatoheeb.com/blog/posts/tech/npm/",
+      "title": "npm",
+      "content_text": "## Installation   \n\nWindows see [node.js]\n\nLinux see [nvm](../nvm)\n\n```ps\nnode -v # v20.17.0\nnpm -v # 10.8.2\n```\n\n## Install\n\n```\nnpm install @11ty/eleventy@beta\nnpm install @11ty/eleventy-upgrade-help@3\n```\n\n## The misterious update   \n\n1. Identify out of date packages with npm outdated\n2. Update the versions in your package.json\n3. Run npm update to install the latest versions of each package\n\nHelp witch npm-check-updates\n\n```\nnpm outdated\n\nnpm update\nnpm update --save\n\nnpm i npm-check-updates -g\nncu\nncu -u\nnpm update\n\n```\n\n## Links & Referenzen  \n[node.js]  \n\n[node.js]: https://nodejs.org/en/download/package-manager",
+      "date_published": "2024-08-25T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/npm.md"
+      },
+      "summary": "node package manager",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/social/bookwyrm/",
+      "url": "https://renatoheeb.com/blog/posts/social/bookwyrm/",
+      "title": "Bookwyrm",
+      "content_text": "Bücher können inspirieren und neue Ideen entfalten. Ich zähle mich nicht zu den grossen Lesern, dennoch möchte ich meine Bücherlisten online pflegen und Leseempfehlungen sammeln. Bis anhin tat ich das sporadisch mit Goodreads. Nun kommt der Wechsel auf Bookwyrm und damit ins Fediverse. \n\n## Why\n> Track your reading, talk about books, write reviews, and discover what to read next. Always ad-free, anti-corporate, and community-oriented, BookWyrm is human-scale software, designed to stay small and personal\n\nEine etwas ausführlichere Beschreibung findet man unter [joinfediverse.wiki]\n\n## Migration\n\nDie Migration ist einfacher als ich gedacht hätte. Die Daten aus Goodreads als csv exportieren und auf Bookwyrm importieren.  \nEs kann natürlich sein, dass das eine oder andere Buch nicht erkannt wird; Buch erfassen und den Import nochmals starten - voilà.\n\n## Links & Referenzen  \n\n[My Bookwyrm]  \n[joinfediverse.wiki]\n\n[My Bookwyrm]: https://bookwyrm.social/user/heebinho  \n[joinfediverse.wiki]: https://joinfediverse.wiki/What_is_BookWyrm%3F/de",
+      "date_published": "2024-08-18T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/social/bookwyrm.md"
+      },
+      "summary": "Bye bye Goodreads, welcome Bookwyrm",
+      "tags": [
+        "social"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/chrome-dark-mode/",
+      "url": "https://renatoheeb.com/blog/posts/tech/chrome-dark-mode/",
+      "title": "Chrome dark mode",
+      "content_text": "## Dark mode\nChrome Experiments, access via chrome://flags\n\n<img src=\"https://i.ibb.co/dk5bJbC/chrome-flags-dark-mode.png\" alt=\"chrome-flags-dark-mode\" border=\"0\">\n\n## Links & Referenzen  \n\n[Chrome flags]  \n\n[Chrome flags]: https://developer.chrome.com/docs/web-platform/chrome-flags",
+      "date_published": "2024-08-15T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/chrome-dark-mode.md"
+      },
+      "summary": "Dark mode settings",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/pc-build-apu/",
+      "url": "https://renatoheeb.com/blog/posts/tech/pc-build-apu/",
+      "title": "Office PC Build",
+      "content_text": "Im Auftrag durfte ich seit langem wieder mal einen PC zusammenbauen. Die folgenden Komponenten wurden in das stylische Fractal North Gehäuse gepackt:  \n- Ryzen 8600G (AM5, 4.30 GHz, 6 -Core)\n- ROG Strix B650\n- ASUS ROG Strix 850G (850 W)\n- Kingston FURY Renegade (2000 GB, M.2 2280)\n- Kingston FURY Beast (2 x 16GB, 6000 MHz, DDR5-RAM, DIMM)\n- Fractal North\n\nAPU Build und zum Start keine dedizierte Grafikkarte. AM5 Plattform. Netzteil etwas überdimensioniert aber gleich teuer wie die kleiner dimensionierte Variante.\n\n## Bilder\n\n<img src=\"https://i.ibb.co/Fm9prSx/Components.jpg\" alt=\"Components\" border=\"0\">\n<img src=\"https://i.ibb.co/QkVxHYJ/fractal-north.jpg\" alt=\"fractal-north\" border=\"0\">\n<img src=\"https://i.ibb.co/b7BkgbX/fractal-north-open.jpg\" alt=\"fractal-north-open\" border=\"0\">\n<img src=\"https://i.ibb.co/yhNMc0t/fractal-north-panel.jpg\" alt=\"fractal-north-panel\" border=\"0\">\n<img src=\"https://i.ibb.co/5Tpw1jH/Mainboard-M-2.jpg\" alt=\"Mainboard-M-2\" border=\"0\">\n\n## Links & Referenzen  \n\n[Ryzen 8600G]  \n\n[Ryzen 8600G]: https://www.amd.com/de/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html",
+      "date_published": "2024-08-11T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/pc-build-apu.md"
+      },
+      "summary": "APU Build",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/nvm/",
+      "url": "https://renatoheeb.com/blog/posts/tech/nvm/",
+      "title": "nvm",
+      "content_text": "## Installation   \n\n```\nbrew install nvm \nmkdir ~/.nvm  \n```\n\nAdd the following to your desired shell configuration file.  \nE.g. to ~/.bashrc (sourced in interactive non login shells)\n\n```\n\n  export NVM_DIR=\"$HOME/.nvm\"\n  [ -s \"/home/linuxbrew/.linuxbrew/opt/nvm/nvm.sh\" ] && \\. \"/home/linuxbrew/.linuxbrew/opt/nvm/nvm.sh\"  # This loads nvm\n  [ -s \"/home/linuxbrew/.linuxbrew/opt/nvm/etc/bash_completion.d/nvm\" ] && \\. \"/home/linuxbrew/.linuxbrew/opt/nvm/etc/bash_completion.d/nvm\"  # This loads nvm bash_completion\n```\n\nAlso check configuraton of ide's; configure to start shell interactive (-i)\n\n## Magic\n\n```\nnvm ls-remote  \nnvm install Gallium  \nnvm ls\n\nnode -v\nnpm -v\n\nnvm alias default node\n->default -> node (-> v16.19.0)\n\n$ nvm use default\n\n```",
+      "date_published": "2024-04-22T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/nvm.md"
+      },
+      "summary": "node version manager",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/mautic/",
+      "url": "https://renatoheeb.com/blog/posts/tech/mautic/",
+      "title": "Mautic",
+      "content_text": "## Installation\n\n### System Ubuntu 22.04\n```\nsudo apt-get install php-zip\nsudo apt-get install php-imap\nsudo apt-get install php-bcmath\nsudo apt-get install php-gd\nsudo apt-get install php-curl\n```\n\n### imap\n```\n# to compile php with the imap extensions:\nsudo apt-get install libkrb5-dev\nsudo apt-get install libpng-dev\nsudo apt-get install libc-client-dev\nsudo ln -s /usr/lib/libc-client.a /usr/lib/x86_64-linux-gnu/libc-client.a\n```\n\n### Compile php\n```\ntail -F '~/.phpbrew/build/php-8.3.3/build.log'\n\nphpbrew install 8.3 +default +imap +gd +pdo +mysql +debug\n\nphpbrew ext install gd\nphpbrew ext install iconv\nphpbrew ext install pdo_mysql\n\n```\n\n### Pear\n```\nWrote PEAR system config file at: ~/.phpbrew/php/php-8.3.3/etc/pear.conf\n\n# Add to php.in include_path\ninclude_path = \".:~/.phpbrew/php/php-8.3.3/lib/php/pear\"\n```\n\n### nvm\n```\nsudo apt-get install npm\nbrew install node\nbrew install nvm\n# see nvm notes\nsudo vim ~/.profile #mod&:wq\nsource ~/.profile\n$ node -v #v18.20\nnvm ls-remote\nnvm install Hydrogen\n```\n\n## Mariadb\n```\nsudo apt-get install mariadb-server\nsudo systemctl stop mariadb.service\nsudo systemctl start mariadb.service\nsudo mysql\nCREATE DATABASE mauticdb;\nCREATE USER 'mauticuser'@'localhost' IDENTIFIED BY 'YOURPASS';\nGRANT ALL ON mauticdb.* TO 'mauticuser'@'localhost' IDENTIFIED BY 'YOURPASS' WITH GRANT OPTION;\nFLUSH PRIVILEGES;\n```\n\n## Mautic\n```\ncomposer create-project mautic/recommended-project:^5 mautic --no-interaction\n\ncomposer install\nnpx update-browserslist-db@latest\n\n```\n\n## Troubleshooting\n\n### Memory limit\n\n```\n# Show php.ini files\nphp --ini\n\n# Change limit in ~/.phpbrew/php/php-8.3.3/etc/cli/php.ini\n```\n\n### Php extensions\n```\n# Check extensions\nphpbrew ext\n\n[*] pdo          8.3.3\n[*] pdo_mysql    8.3.3\n```\n\n### PHP\n```\n# Show php modules\nphp -m\n\n# Show include_path\nphp -a\necho get_include_path();\n\n# Sho ini files\nphp --ini\n```\n\n## Cron\n\n/usr/bin/php /home/sportsp/www/mautic/bin/console mautic:segments:update\n\n/usr/bin/php /home/sportsp/www/mautic/bin/console mautic:campaigns:update\n\n/usr/bin/php /home/sportsp/www/mautic/bin/console mautic:campaigns:trigger\n\n/usr/bin/php /home/sportsp/www/mautic/bin/console mautic:custom-field:create-column\n\n/usr/bin/php /home/sportsp/www/mautic/bin/console mautic:iplookup:download\n\n## Settings\n\n```\nwww/mautic/config] $ cat local.php | grep debug\n'debug' => false,\n```\n\n## Links und Referenzen\n[phpbrew]  \n[compile-php-source-error-utf8_mime2text-new-signature]\n\n[phpbrew]: https://phpbrew.github.io/phpbrew/\n[compile-php-source-error-utf8_mime2text-new-signature]: https://ma.ttias.be/compile-php-source-error-utf8_mime2text-new-signature/\n[]: https://github.com/phpbrew/phpbrew/issues/1176",
+      "date_published": "2024-04-19T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/mautic.md"
+      },
+      "summary": "Notes",
+      "tags": [
+        "tech",
+        "note"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/pihole/",
+      "url": "https://renatoheeb.com/blog/posts/tech/pihole/",
+      "title": "Pi-hole",
+      "content_text": "In den letzten Jahren wurde das Internet mit Werbung und anderen unerwünschten Inhalten überschwemmt.\n\nSelbstschutz ist daher angebracht. Unerwünschte Inhalte können gefiltert werden; ein Schutz auf mehreren Ebenen bietet sich an. Ein Addin wie [uBock Origin](https://ublockorigin.com/) ist schnell im jeweiligen Browser installiert und bietet einen ersten Abwehrlayer.\nZusätzlich kann ein Filter auf Netzwerkebene (DNS) hilfreich und effektiv sein, um alle Geräte im eigenen Netzwerk zu schützen. \n\nHier kommt das Pi-hole ins Spiel - ein schwarzes Loch für unerwünschte DNS-Anfragen.\n\n## Pi-hole\n\n[Pi-hole] ist ein DNS sinkhole für unerwünschte Anfragen. \n\n### Web Interface\nhttps://x.x.x.x/admin\n\n### ssh\n\n```\n$ pihole status\n```\n\n### List of adlists\n[oisd blocklist](https://oisd.nl/)  \n[Firebog](https://firebog.net/)  \n[youtube](https://raw.githubusercontent.com/kboghdady/youTube_ads_4_pi-hole/master/youtubelist.txt)    \n\n```\npihole -g\n```\n\n### Tools\nhttps://d3ward.github.io/toolz/adblock.html  \nhttps://adblock-tester.com/  \n\n### Management\nsudo curl -sSL https://install.pi-hole.net | bash  \nssh user@x.x.x.xx2\npihole -up\n/etc/init.d/networking restart\npihole -r\npihole restartdns\n\nsudo systemctl status pihole-FTL\n\n### Installation\nFormat card: On Windows, Computer -> Drive -> Format\n\nFlash Image with: Rasperry Pi Imager (x64)\nStart Raspi\nssh user@x.x.x.xx2 (heebinho@pi)\n\n```\ngit clone --depth 1 https://github.com/pi-hole/pi-hole.git pihole\ncd \"pihole/automated install/\"\nsudo bash basic-install.sh\n\n```\n\nsudo PIHOLE_SKIP_OS_CHECK=true pihole -r\n\nsudo dhclient\nsudo dhclient -r eth0\n\ncat /etc/resolv.conf\n# Generated by resolvconf\ndomain lan\nnameserver x.x.x.xx1\n\nhttps://discourse.pi-hole.net/t/why-wont-pi-hole-work-with-dns-rebind-protection-enabled/3142\n\nOpenWrt Disable IPV6\nThe following steps will disable IPV6 on your OpenWrt router . All the steps are performed via the command line. You can performe them in the console of the router but the preferred way is via SSH.\n\nFollow the following steps to disable IPV6 on your OpenWrt router:\n\nuci set 'network.lan.ipv6=0'\nuci set 'network.wan.ipv6=0'\nuci set 'dhcp.lan.dhcpv6=disabled'\n/etc/init.d/odhcpd disable\nuci commit\nDisable RA and DHCPv6 so no IPv6 IPs are handed out:\n\nuci -q delete dhcp.lan.dhcpv6\nuci -q delete dhcp.lan.ra\nuci commit dhcp\n/etc/init.d/odhcpd restart\nYou can now disable the LAN delegation:\n\nuci set network.lan.delegate=\"0\"\nuci commit network\n/etc/init.d/network restart\nYou might as well disable odhcpd:\n\n/etc/init.d/odhcpd disable\n/etc/init.d/odhcpd stop\nAnd finally you can delete the IPv6 ULA Prefix:\n\nuci -q delete network.globals.ula_prefix\nuci commit network\n/etc/init.d/network restart\n\n## Netzwerk Kofiguration\n\n## Troubleshooting\n\nIP configuration\n```\nifconfig\nip -6 addr\n\n```\n\n```\nipconfig /renew\n```\n\nsudo rm /var/lib/apt/lists/*\nsudo apt-get update\nsudo apt-get upgrade\npihole -r (reconfigure)\n...Didn't work out\nrm /etc/pihole/ && reinstall\n\n### Disc \ndf -h --total\nui - baobab (disk space analyzer)\nhttps://scotthelme.co.uk/the-first-ever-issue-with-my-pi-hole/\n\n## Links und Referenzen\n[Pi-hole]  \n\n[pi-hole]: https://pi-hole.net/",
+      "date_published": "2024-03-10T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/pihole.md"
+      },
+      "summary": "Ad Blocking",
+      "tags": [
+        "tech",
+        "note"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/brew/",
+      "url": "https://renatoheeb.com/blog/posts/tech/brew/",
+      "title": "Homebrew 🍺",
+      "content_text": "## Installation\n\n```\n/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"\n\n(echo; echo 'eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)\"') >> /home/heebinho/.bashrc\n    eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)\"\n\nbrew analytics off\nexport HOMEBREW_NO_ANALYTICS=1\n\n/home/linuxbrew/.linuxbrew/bin/brew\n/home/linuxbrew/.linuxbrew/share/doc/homebrew\n/home/linuxbrew/.linuxbrew/share/man/man1/brew.1\n/home/linuxbrew/.linuxbrew/share/zsh/site-functions/_brew\n/home/linuxbrew/.linuxbrew/etc/bash_completion.d/brew\n/home/linuxbrew/.linuxbrew/Homebrew\n```\n## Directories\n\n```bash\n==> The following new directories will be created:\n/home/linuxbrew/.linuxbrew/bin\n/home/linuxbrew/.linuxbrew/etc\n/home/linuxbrew/.linuxbrew/include\n/home/linuxbrew/.linuxbrew/lib\n/home/linuxbrew/.linuxbrew/sbin\n/home/linuxbrew/.linuxbrew/share\n/home/linuxbrew/.linuxbrew/var\n/home/linuxbrew/.linuxbrew/opt\n/home/linuxbrew/.linuxbrew/share/zsh\n/home/linuxbrew/.linuxbrew/share/zsh/site-functions\n/home/linuxbrew/.linuxbrew/var/homebrew\n/home/linuxbrew/.linuxbrew/var/homebrew/linked\n/home/linuxbrew/.linuxbrew/Cellar\n/home/linuxbrew/.linuxbrew/Caskroom\n/home/linuxbrew/.linuxbrew/Frameworks\n```\n\n## Links & Notes  \n[Homebrew](https://brew.sh/)  \n[DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-homebrew-on-linux)",
+      "date_published": "2024-03-04T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/brew.md"
+      },
+      "summary": "Package Manager for Linux",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/phpbrew/",
+      "url": "https://renatoheeb.com/blog/posts/tech/phpbrew/",
+      "title": "PHPBrew",
+      "content_text": "## Requirements\n[Requirements](https://github.com/phpbrew/phpbrew/wiki/Requirement) (Ubuntu 22.04)\n```\n$ sudo apt-get install \\\n  build-essential \\\n  libbz2-dev \\\n  libreadline-dev \\\n  libsqlite3-dev \\\n  libcurl4-gnutls-dev \\\n  libzip-dev \\\n  libssl-dev \\\n  libxml2-dev \\\n  libxslt-dev \\\n  php8.1-cli \\\n  php8.1-bz2 \\\n  php8.1-xml \\\n  pkg-config\n```\n\nPackage requirements (oniguruma) were not met: No package 'oniguruma' found\n```\n$ sudo apt-get install libonig-dev\n$ apt list libonig*\n```\n\nCannot find autoconf. Please check your autoconf installation and the $PHP_AUTOCONF environment variable. Then, rerun this script.\n```\n$ sudo apt-get install autoconf\n```\n\n## Installation\n\n```\n$ curl -L -O https://github.com/phpbrew/phpbrew/releases/latest/download/phpbrew.phar\n$ chmod +x phpbrew.phar\n$ sudo mv phpbrew.phar /usr/local/bin/phpbrew\n$ phpbrew -v\n\n  ______ _   _ ____________\n  | ___ \\ | | || ___ \\ ___ \\\n  | |_/ / |_| || |_/ / |_/ /_ __ _____      __\n  |  __/|  _  ||  __/| ___ \\ '__/ _ \\ \\ /\\ / /\n  | |   | | | || |   | |_/ / | |  __/\\ V  V /\n  \\_|   \\_| |_/\\_|   \\____/|_|  \\___| \\_/\\_/\n\nBrew your latest php!\n\n```\n\n## Setup\nInitialize phpbrew config file.\n```\n$ phpbrew init\n\nInitialization successfully finished!\n<=====================================================>\nPhpbrew environment is initialized, required directories are created under\n\n    /home/heebinho/.phpbrew\n\nPaste the following line(s) to the end of your ~/.bashrc and start a\nnew shell, phpbrew should be up and fully functional from there:\n\n    source /home/heebinho/.phpbrew/bashrc\n\nTo enable PHP version info in your shell prompt, please set PHPBREW_SET_PROMPT=1\nin your `~/.bashrc` before you source `~/.phpbrew/bashrc`\n\n    export PHPBREW_SET_PROMPT=1\n\nTo enable .phpbrewrc file searching, please export the following variable:\n\n    export PHPBREW_RC_ENABLE=1\n\nFor further instructions, simply run `phpbrew` to see the help message.\n\nEnjoy phpbrew at $HOME!!\n\n<=====================================================>\n\n```\n\n## Usage\n```\nphpbrew update\nphpbrew known\nphpbrew known --more\nphpbrew install 8.3 +default\nphpbrew install 8.3 +default +debug\nphpbrew list\nphpbrew variants\nphpbrew use php-8.3.3\n\nSwitch default:\nphpbrew switch php-8.3.3\n```\n\n### Extension\n\n```\n# Check extensions\nphpbrew ext\n\n# Install extensions\nphpbrew ext install gd\n```\n\n## xDebug\n```\nphpbrew --debug ext install xdebug\n\n===> Creating config file \n~/.phpbrew/php/php-8.3.3/var/db/xdebug.ini\n\n===> Enabling extension xdebug\n[*] xdebug extension is enabled for SAPI cli.\n\n```\n\n## Files & Paths\n\nThe installed phps are located in ~/.phpbrew/php, for example, php 8.3.3 is located at:\n```\n~/.phpbrew/php/php-8.3.3/bin/php\n~/.phpbrew/php/php-8.3.3/etc/php.ini\n~/.phpbrew/php/php-8.3.3/var/db/xdebug.ini\n```\n\n## Links & Notes  \n[phpbrew.github.io]  \n[phpbrew repo]    \n[pkgs]    \n\n[phpbrew.github.io]: https://phpbrew.github.io/phpbrew/  \n[phpbrew repo]: https://github.com/phpbrew/phpbrew  \n[pkgs]: https://pkgs.org/",
+      "date_published": "2024-02-28T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/phpbrew.md"
+      },
+      "summary": "Multiple concurrent PHP versions",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/composer/",
+      "url": "https://renatoheeb.com/blog/posts/tech/composer/",
+      "title": "Composer 🎺",
+      "content_text": "## Installation\n\n[getcomposer.org](https://getcomposer.org/doc/00-intro.md#installation-linux-unix-macos)\n\n## Installation Windows\n[Windows Installer](https://getcomposer.org/download/)\n\n```\n> $Env:Path\n> php -version\n\nC:\\php\\php-8.2.16;\nC:\\Users\\renato\\AppData\\Roaming\\Composer\\vendor\\bin;\n```\n\n## Usage  \n```\n> composer -V\n> composer install\n> composer update\n> composer update monolog/monolog\n> composer show\n> composer show --platform\n\n> composer dump-autoload\n\n$loader = require __DIR__ . '/vendor/autoload.php';\n$loader->addPsr4('Acme\\\\Test\\\\', __DIR__);\n\n```\n\nDrupal modules:\n```\n$ composer require 'drupal/commerce_webform_order:^3.0@beta' --ignore-platform-req=php+\n$ drush en commerce_webform_order\n\n[success] Successfully enabled: commerce_webform_order\n```\n\n## PHPStorm  \n\n<img eleventy:ignore class=\"\" src=\"/img/phpstorm-composer-settings.png\"/>\n\n## Links & Notes  \n[Basic usage]  \n[Composer doc]  \n[Packagist]  \n\n[Basic usage]: https://getcomposer.org/doc/01-basic-usage.md  \n[Composer doc]: https://getcomposer.org/doc/  \n[Packagist]: https://packagist.org/",
+      "date_published": "2024-02-26T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/composer.md"
+      },
+      "summary": "PHP Package Manager",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/phpunit/",
+      "url": "https://renatoheeb.com/blog/posts/tech/phpunit/",
+      "title": "PHPUnit 🟢🔴",
+      "content_text": "## Installation\n\n```\n> composer require --dev phpunit/phpunit ^11\n> .\\vendor\\bin\\phpunit --version \n```\n\nPowershell on Windows:\n```\n> composer require --dev phpunit/phpunit  ^^^^11  \n\n```\n\n## Usage  \n```php\n<?php declare(strict_types=1);\n\nuse PharIo\\Manifest\\Email;\nuse PHPUnit\\Framework\\TestCase;\n\nfinal class EmailTest extends TestCase {\n  public function testCanBeCreatedFromValidEmail(): void {\n    $string = 'test@mail.com';\n    $email = new Email('test@mail.com');\n    $this->assertSame($string, $email->asString());\n  }\n\n  public function testCannotBeCreatedFromInvalidEmail(): void {\n    $this->expectException(InvalidArgumentException::class);\n    new Email('invalid');\n  }\n}\n\n```\n\n## PHPStorm  \n\n```\n$ composer dump-autoload\n```\n\n<img eleventy:ignore class=\"\" src=\"/img/phpstorm-test_frameworks-settings.png\"/>\n\n[Test Frameworks](https://www.jetbrains.com/help/phpstorm/2024.1/php-test-frameworks.html?utm_source=product&utm_medium=link&utm_campaign=PS&utm_content=2024.1#PHP_test_frameworks_PHPUnit)\n\n## Links & Notes  \n[Doc]\n\n[Doc]: https://docs.phpunit.de/en/11.0/",
+      "date_published": "2024-02-26T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/phpunit.md"
+      },
+      "summary": "Unit testing in PHP",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/wsl/",
+      "url": "https://renatoheeb.com/blog/posts/tech/wsl/",
+      "title": "WSL",
+      "content_text": "## Installation\n[Install](https://learn.microsoft.com/en-us/windows/wsl/install)\n\n## Usage\n```\n> wsl --list --online\n> wsl --install -d Ubuntu-22.04\n> wsl -d Ubuntu-22.04\n\n```\n\n## Windows mount\n```\n/mnt/c/Users/[Username]\n```\n\n## Troubleshoot\nError code: Wsl/InstallDistro/0x80070422  \nFix Microsoft Account Sign-in Assistant Service ([Source](https://revertservice.com/8/wlidsvc/))\n\n```\n⚡> sc config wlidsvc start= demand\n```\n\n## Links & Notes  \n[Basic usage]  \n\n[Basic usage]: https://getcomposer.org/doc/01-basic-usage.md",
+      "date_published": "2024-02-26T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/wsl.md"
+      },
+      "summary": "Windows Subsystem for Linux",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/quoted-printable/",
+      "url": "https://renatoheeb.com/blog/posts/tech/quoted-printable/",
+      "title": "Thunderbird Source View",
+      "content_text": "## Intro\nVor nicht allzu langer Zeit bin ich zurück zu Thunderbird gewechselt. Eine Funktion die ich gelegentlich brauche,\nist das Anzeigen der Source des Mails. (Ctrl+U).  \nWas Thunderbird hier leider noch nicht zur Verfügung stellt, ist ein Decoder. Beispielsweise wenn ein Mail in \nquoted-printable übermittelt wurde:\n\n```\nContent-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: quoted-printable\n```\n\n## Decode quoted-printable\nDas \"Decodieren\" ist mit den richtigen Instrumenten schnell und einfach.  \nDazu kommt [MimeKit] von Jeffrey Stedfast zum Einsatz:\n\n```\nvoid Main() {\n    string file = @\"C:\\mail.source\";\n    DecodeQuotedPrintable(File.ReadAllText(file), \"UTF-8\").Dump();\n}\n\nstatic string DecodeQuotedPrintable(string input, string charset) {\n    var decoder = new QuotedPrintableDecoder();\n    var buffer = Encoding.ASCII.GetBytes(input);\n    int len = decoder.EstimateOutputLength(buffer.Length);\n    var output = new byte[len];\n    int used = decoder.Decode(buffer, 0, buffer.Length, output);\n    var encoding = Encoding.GetEncoding(charset);\n    return encoding.GetString(output, 0, used);\n}\n```\n\nAlternativ kann ein Online Decoder eingesetzt werden, falls die Mail keine Schützenswerten Daten enthält. 🚦\n\n## Links & Referenzen  \n[RFC 2045 Internet Message Bodies]  \n[MimeKit]  \n[Webatic Decoder]  \n[DenCode Decoder]  \n\n[RFC 2045 Internet Message Bodies]: https://www.rfc-editor.org/rfc/rfc2045#section-6.7  \n[MimeKit]: https://github.com/jstedfast/MimeKit  \n[Webatic Decoder]: https://www.webatic.com/quoted-printable-convertor  \n[DenCode Decoder]: https://dencode.com/string/quoted-printable",
+      "date_published": "2024-02-12T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/quoted-printable.md"
+      },
+      "summary": "Decode quoted-printable",
+      "tags": [
+        "tech",
+        "note"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/unix/",
+      "url": "https://renatoheeb.com/blog/posts/tech/unix/",
+      "title": "GNU / Linux / Unix",
+      "content_text": "## Environment\n\n```\nwhoami \ncat /etc/os-release\nuname --help\n```\n\n### Group\n\n```\ngetent group #get-entries\ncat /etc/group\ngroups $USER\n```\n\n### Profile\n\n> the original rc affix and extension both meant **run commands**.   \n\n[source](https://www.baeldung.com/linux/rc-files)\n\nevolved into:\n- run control\n- run configuration\n- runtime configuration\n\n```\n# In intelliJ/phpstorm change shell path to interactive\n/bin/bash -i  # interactive shell (-i)\n```\n\n \n\n| file  | about  |\n|---|---|\n| /etc/profile  | system-wide startup file for bourne compatible shells  |\n| ~./profile  |   |\n| ~./bash_profile  |   |\n| ~./bash_login  |   |\n\n-  -> \npersonal init files:\n\n- .bashrc\n- .profile\n\nMnemonic: A Pro-File is used sparingly to modify your environment and start your ignition switch, Bashrc is a splash some people spray all over your dash. \n\n## System maintenance & Package manager\n\n```\nsudo apt update && sudo apt full-upgrade\n$ sudo do-release-upgrade\n\n```\n\n## Shell\n```\nman bash\nshopt login_shell #login_shell off\n```\n[Shell optional behavior](https://www.gnu.org/software/bash/manual/html_node/The-Shopt-Builtin.html)\n\n## scp\n\n```\nscp .\\Downloads\\JetBrainsGateway-2024.2.3.tar.gz heebinho@powercube:/home/heebinho/JetBrainsGateway.tar.gz\n\n```\n\n## Links & Referenzen  \n[gnu Bash manual]  \n \n\n[gnu Bash manual]: https://www.gnu.org/software/bash/manual/html_node/",
+      "date_published": "2024-02-12T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/unix.md"
+      },
+      "summary": "Cheat sheet",
+      "tags": [
+        "tech",
+        "note"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/x1x3/",
+      "url": "https://renatoheeb.com/blog/posts/tech/x1x3/",
+      "title": "ThinkPad X1 Extreme Gen 3",
+      "content_text": "Mein ThinkPad X1 Extreme Gen 3 zeigte in der letzten Zeit Überhitzungserscheinungen.\nAuseinandergebaut, Lüfter gereinigt, neue Wärmeleitpaste aufgetragen und ein Hama Notebook Cooler unterlegt.\n\nBei geringer Auslastung nun Temperaturen um die 40 Grad und angenehme Ruhe. \n\nMal schauen, wie sich das entwickelt. 😅\n\n## Cleaning\n\nDisconnect:\n<img eleventy:ignore class=\"\" src=\"/img/x1x-c-disconnect.png\"/>\n\nRemove:\n<img eleventy:ignore class=\"\" src=\"/img/x1x-c-cooler.png\"/>\n\nClean:\n<img eleventy:ignore class=\"\" src=\"/img/x1x-c-dirty.png\"/>\n<img eleventy:ignore class=\"\" src=\"/img/x1x-c-c.png\"/>\n\n<img eleventy:ignore src=\"https://i.ibb.co/PgQ28kM/PXL-20240305-172316210.jpg\" alt=\"PXL-20240305-172316210\" border=\"0\">\n<img eleventy:ignore src=\"https://i.ibb.co/P4Qtkq8/PXL-20240305-172714852.jpg\" alt=\"PXL-20240305-172714852\" border=\"0\">\n<!-- <img src=\"https://i.ibb.co/JyvFTfH/PXL-20240305-172722810.jpg\" alt=\"PXL-20240305-172722810\" border=\"0\">\n<img src=\"https://i.ibb.co/2sy4wcm/PXL-20240305-173445946.jpg\" alt=\"PXL-20240305-173445946\" border=\"0\">\n<img src=\"https://i.ibb.co/Jq7GPQ4/PXL-20240305-173455638-MP.jpg\" alt=\"PXL-20240305-173455638-MP\" border=\"0\">\n<img src=\"https://i.ibb.co/TRrSk5S/PXL-20240305-175243558-MP.jpg\" alt=\"PXL-20240305-175243558-MP\" border=\"0\"> -->\n\n## Cinebench 2024\nDie Temperaturentwicklung scheint nun auch unter Belastung wieder in einem vernüftigen Rahmen zu sein. (THM0 Max. 94°).\n\nDie Benchmark ist nicht schmeichelhaft, aber für ein Notebook aus dem Jahr 2020 ...\n\n<img eleventy:ignore class=\"\" src=\"/img/x1x-cinebench24-single.png\"/>\n\n<img eleventy:ignore class=\"\" src=\"/img/x1x-cinebench24-multi.png\"/>\n\n## Links & Referenzen  \n\n[Thinkpad x1x3]  \n[Arctic MX-2]  \n[Hama Notebook Cooler]  \n\n[Thinkpad x1x3]: https://psref.lenovo.com/Product/ThinkPad/ThinkPad_X1_Extreme_Gen_3?ch=20TKCTO1WW&country=  \n[Arctic MX-2]: https://www.arctic.de/mx2  \n[Hama Notebook Cooler]:  https://uk.hama.com/00053065/hama-black-notebook-cooler",
+      "date_published": "2024-02-11T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/x1x3.md"
+      },
+      "summary": "Overheating",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/php-fedora-wsl/",
+      "url": "https://renatoheeb.com/blog/posts/tech/php-fedora-wsl/",
+      "title": "PHP on Fedora",
+      "content_text": "## PHP Installation\n```\n$ sudo dnf install php-cli  \n$ sudo dnf install phpunit composer  \n$ php -i\n$ php --help\n```\n\n## xDebug Installation\n```\n$ sudo dnf install php-xdebug\n```\n\n## vscode\n\nConnect to WSL using Distro... (see [fedora39](../../fedora39))  \nExtension: PHP Debug (Remote extension)\n\n## PHP interactive shell\n\n```\n$ php -a\nphp > $test = \"Interactive shell\";\nphp > print($test);\nphp > phpinfo();\nphp > exit\n```\n\n## PHP Dev Server\n```\n$ touch index.php\n<?php\nphpinfo();\n?>\n$ sudo php --server localhost:8080 --docroot  .\n\n```\n\n## xDebug Configuration\n\nvscode | vim  \n\n```\n$ sudo chown heebinho /etc/php.d/15-xdebug.ini\n$ code /etc/php.d/15-xdebug.ini\n\nxdebug.mode = debug  \nxdebug.start_with_request = yes  \n\n$ sudo chown root /etc/php.d/15-xdebug.ini \n$ sudo vim /etc/php.d/15-debug.ini  \n\n```\n\n## Links\n[Fedora PHP]  \n[xDebug]  \n[xDebug Wizard]\n\n[Fedora PHP]: https://developer.fedoraproject.org/tech/languages/php/php-installation.html  \n[xDebug]: https://xdebug.org/docs/step_debug  \n[xDebug Wizard]: https://xdebug.org/wizard",
+      "date_published": "2024-02-10T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/php-fedora-wsl.md"
+      },
+      "summary": "xDebug setup",
+      "tags": [
+        "tech",
+        "note"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/fedora39/",
+      "url": "https://renatoheeb.com/blog/posts/tech/fedora39/",
+      "title": "Fedora 39",
+      "content_text": "# Intro   \nArticle@Fedora Mag: [Fedora Magazine](https://fedoramagazine.org/wsl-fedora-33/)  \nA collection of utilities for WSL: [https://github.com/wslutilities/wslu](https://github.com/wslutilities/wslu)  \nCopr: [wslutilities/wslu](https://copr.fedorainfracloud.org/coprs/wslutilities/wslu/)  \nBrew: [Brew](https://fedoramagazine.org/using-homebrew-package-manager-on-fedora-linux/)\n\n## Get Fedora\n\n[Fedora 39](https://github.com/fedora-cloud/docker-brew-fedora/tree/39/x86_64)\n\n## Run Fedora\n* Extract\n* Imports the specified tar file as a new distribution.\n* Launch Fedora’s wsl instance as the root user.\n\n```\ncd c:\\distros\nmkdir fedora39\n.\"C:\\Program Files\\7-Zip\\7z.exe\" e fedora-39-x86_64.tar.xz\nwsl --import fedora39 c:\\distros\\fedora39 .\\fedora-39-x86_64.tar\nrm .\\fedora-39-x86_64.tar*\n\nwsl -d fedora39\n```\n\n## Setup Fedora basics\n\n* Update\n* Install packages & dependencies\n* Add user\n\n```\ndnf update\ndnf install wget curl sudo ncurses dnf-plugins-core dnf-utils passwd findutils\nuseradd -G wheel heebinho\npasswd heebinho\n```\n\n## Windows Registry & Terminal profile\n\n* Set default uid with ps (id -u)\n* Terminal profile\n\n```\nwsl -l -v\nGet-ItemProperty Registry::HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Lxss\\*\\ DistributionName | Where-Object -Property DistributionName -eq fedora39  | Set-ItemProperty -Name DefaultUid -Value 1000\n```\nCopy ubuntu profile and adjust parameters in windows terminal\n\n## WSL utilities (wslu)\nInstall [wslu](https://wslutiliti.es/wslu/)\n\nThe utilities are available from a copr repository (copr -> community project).  \nEither: \n* wslutilities/wslu\n* wslutilities/wslu-canary\n\nThe canary repo worked this time on the contrary to the \"stable\" release.\nBy the way the origin of the word canary according to \n[TechTarget](https://www.techtarget.com/whatis/definition/canary-canary-testing)\n> The word canary describes the rollout of software code to a subset of real end users. The term originated from coal mining and the phrase \"canary in the coal mine.\" Canary birds have a lower tolerance to toxic gases than humans, so they were used to alert miners when these gases reached dangerous levels inside the mine.  \n\n```bash\n$ sudo dnf copr enable wslutilities/wslu\n$ sudo dnf install wslu\n\n$ sudo dnf copr enable wslutilities/wslu-canary\n$ sudo dnf install wslu\n\n$ wslsys\n\n```\n[wslu](https://wslutiliti.es/)  \n[wslu blog](https://blog.wslutiliti.es/)  \n[wslu canary announcement](https://blog.wslutiliti.es/2022/03/21/)\n\n## Setup Fedora further\n\n```bash\n$ sudo dnf install git nano vim \n$ sudo dnf groupinstall \"Development Tools\"  \n\n```",
+      "date_published": "2024-01-25T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/fedora39.md"
+      },
+      "summary": "Fedora 39 on Windows with WSL",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/e2e-encryption/",
+      "url": "https://renatoheeb.com/blog/posts/tech/e2e-encryption/",
+      "title": "Mail e2e Encryption",
+      "content_text": "Die Verschlüsselung von Mails war nie so einfach wie heute. Oder vielleicht besser ausgedrückt, komfortabel.\nBis heute erhalte ich nahezu 100% meiner Mails unverschlüsselt. Ich vermute das kommt daher, dass das Verschlüsseln von Mails für viele mit Zusatzaufwand verbunden ist.\nAutomatisierung schafft hier Abhilfe; einmal konfiguriert, erledigen Thunderbird und ein Web Key Directory den Task von Zauberhand.\n\nVerschlüsselung vereinfachen, als Ziel des Bundesamt für Sicherheit in Deutschland-> [BSI Easy GPG]\n\n## Thunderbird Setup\nIn Thunderbird ist die Konfiguration von OpenPGP problemlos über die Einstellungen möglich.\nEin Schlüsselpaar kann importiert oder gleich generiert werden.\nZusätzlich kann der öffentliche Schlüssel auch gleich auf den Keyserver \"keys.openpgp.org\" gestellt werden.\nAlternativ kann man seinen Schlüssel in einem eigenen Web Key Directory publizieren.\n\nEinmal publiziert, kann der Schlüssel von verschiedenen Mail-Clients automatisiert bezogen werden und schon ist das Verschlüsseln von Mails ein Kinderspiel, denn es passiert (je nach Konfiguration/Wunsch) von selbst.\n\n[Thunderbird e2e Introduction]  \n[Thunderbird OpenPGP HowTo and FAQ]  \n\n## Mobile Setup mit K-9 Mail und OpenKeyChain\nSind die Nachrichten einmal verschlüsselt, kann man sie im Webmail nicht mehr lesen. \nEin Mobile Setup empfiehlt sich, um unterwegs weiterhin Zugriff auf seine Nachrichten zu haben.\nThunderbird für Android ist noch in der Mache, aber bis dahin kann man auf den K-9 Client von Mozilla zurückgreifen. In Kombination mit der OpenKeyChainApp können die verschlüsselten Nachrichten nun auch auf dem Mobile unterwegs gelesen werden.\n\n## GPG\nWenn man über OpenPGP spricht, kommt man nicht am GNU Privacy Guard vorbei:\n[GNU Privacy Guard] (GPG)\n\nEin wichtiges Tool, dass für die gängigen Betriebssysteme entwickelt wurde und frei verfügbar ist.\nDen einen oder anderen Anwendungsfall sehen wir beim Einrichten des Web Key Directory.\n\n## Web Key Directory (WKD)\nDas Verschlüsseln von Mails funktioniert so einfach, weil ein öffentlicher Schlüssel eines Kommunikationspartners \"automatisiert\" bezogen werden kann.\n\nAus den Thunderbird FAQ:\n>You may try to discover keys online by email address, by clicking on an email address in an email message you are reading, and using the command \"discover key\" shown in the popup menu. Currently, it will search for published keys using the WKD protocol, and it will search for keys in the keys.openpgp.org keyserver.\n\nJeder der eine Domain besitzt, kann also kurzerhand sein Web Key Directory anlegen.\nGrundsätzlich wird dabei nur der öffentliche Schlüssel in einem Verzeichnis auf dem Server abgelegt.\nAn einem Beispiel lässt sich das am einfachsten erklären:\n\nMein Schlüssel kann von einem Client über die folgende URI bezogen werden:\n```\nhttps://renatoheeb.com/.well-known/openpgpkey/hu/nmn1op6i4fdopb4x9jjon7snd7gkyt67\n```\n\nDie URI für die \"Direct Method\" setzt sich wie folgt zusammen:\n```\nDomain      -> https://renatoheeb.com/\nOrdner      -> .well-known/openpgpkey/hu/\nKey-File    -> nmn1op6i4fdopb4x9jjon7snd7gkyt67\n```\nDen Namen/Identifier des Schlüssels bekommt man mit gpg (--with-wkd-hash)\n>Print a Web Key Directory identifier along with each user ID in key listings.\n\n```console\ngpg --import private.key\n\ngpg --with-wkd-hash --fingerprint example@renatoheeb.com\npub   rsa4096 2024-01-19 [SC] [expires: 2029-01-17]\n      5928 9D69 489E 3B36 9C9C  64F2 6F33 0321 3995 8F8C\nuid           [ultimate] Renato Heeb <example@renatoheeb.com>\n              nmn1op6i4fdopb4x9jjon7snd7gkyt67@renatoheeb.com\nsub   rsa4096 2024-01-19 [E] [expires: 2029-01-17]\n\ngpg --no-armor --export example@renatoheeb.com > nmn1op6i4fdopb4x9jjon7snd7gkyt67\n\n```\n\nDas File muss nun nur noch in das Verzeichnis gelegt und veröffentlicht werden.\n\n## WKD-HASH (WKD)\n<!-- <script src=\"https://gist.github.com/heebinho/1810066a83688e6cf21d2aa5cd3d16fc.js\"></script> -->\nEine Variante an den WKD-Identifier zu kommen, ist wie bereits gesehen, GPG.\nAber was steckt dahinter? Aus der IETF Spezifikation von Robert Koch:\n\n>  The so mapped local-part is hashed using the SHA-1 algorithm.  The\n   resulting 160 bit digest is encoded using the Z-Base-32 method as\n   described in [RFC6189], section 5.1.6.  The resulting string has a\n   fixed length of 32 octets.\n\nFolgend mein LinqPad Script in C#, als alternative Variante zum Generieren des Identifiers.\n(ZBase32 Implementierung von [Fabrizio Tarizzo])\n\n```csharp\nvoid Main() {\n    EncodeWkdHash(\"renato\").Dump();\n}\n\nprivate string EncodeWkdHash(string localPart) {\n    var bytes = Encoding.UTF8.GetBytes(localPart.ToLowerInvariant());\n    var hash = System.Security.Cryptography.SHA1.HashData(bytes);\n    return ZBase32.Encode(hash);\n}\n\n/*\n *   This file is part of OpenPgpWebKeyDirectory.NET\n *   \n *   Copyright (c) 2022 Fabrizio Tarizzo <fabrizio@fabriziotarizzo.org>\n *   \n *   Licensed under MIT License (see LICENSE)\n */\ninternal static class ZBase32 {\n    private const byte SHIFT = 5;\n    private const byte MASK = 0x1F;\n    private const string ALPHABET = \"ybndrfg8ejkmcpqxot1uwisza345h769\";\n\n    internal static string Encode(byte[] data) {\n        if (data.Length == 0)\n            return String.Empty;\n\n        ushort buffer = data[0];\n        int index = 1;\n        short bitsLeft = 8;\n        StringBuilder stringBuilder = new((data.Length / 5 * 8) + 1);\n\n        while (bitsLeft > 0 || index < data.Length) {\n            if (bitsLeft < SHIFT) {\n                if (index < data.Length) {\n                    buffer <<= 8;\n                    buffer |= (ushort)(data[index++] & 0x00FF);\n                    bitsLeft += 8;\n                }\n                else {\n                    short pad = (short)(SHIFT - bitsLeft);\n                    buffer <<= pad;\n                    bitsLeft += pad;\n                }\n            }\n            bitsLeft -= SHIFT;\n            stringBuilder.Append(ALPHABET[MASK & (buffer >> bitsLeft)]);\n        }\n\n        return stringBuilder.ToString();\n    }\n}\n\n```\n\n## Hosting\nWenn man im Besitz einer eigenen Domain ist, aber keinen Server hat, kann man eine Website auf [GitHub Pages] betreiben.\nGitHub Pages lässt sich gut mit einem Static Site Generator wie [11ty] kombinieren.  \n\nBeim Generieren der Seite sollen die Schlüssel im Verzeichnis .well-known nun auch berücksichtig werden:\n```js\neleventyConfig.addPassthroughCopy('.well-known');\n```\n\n## Test\nDie folgende Seite bietet einen Test an, um zu prüfen, ob das Web Key Directory richtig aufgesetzt wurde:\n[Mail Test]\n\n## Fazit\nEinmal eingerichtet, versendet man Mails verschlüsselt im Handumdrehen. \n\nHappy Mailing.\n\n## Links & Referenzen  \n[BSI Easy GPG]  \n[Thunderbird e2e Introduction]  \n[Thunderbird OpenPGP HowTo and FAQ]  \n[GNU Privacy Guard]  \n[GPG FAQ]  \n[GitHub Pages]  \n[11ty]  \n[Mail Test]  \n[IETF Specification]  \n[OpenPgpWebKeyDirectory for .NET]  \n[Fabrizio Tarizzo]  \n\n[Thunderbird e2e Introduction]: https://support.mozilla.org/en-US/kb/introduction-to-e2e-encryption  \n[Thunderbird OpenPGP HowTo and FAQ]: https://support.mozilla.org/en-US/kb/openpgp-thunderbird-howto-and-faq  \n[BSI Easy GPG]: https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Freie-Software/E-Mail-Verschluesselung/EasyGPG/easygpg.html\n[GNU Privacy Guard]:https://www.gnupg.org/index.html  \n[GPG FAQ]: https://gnupg.org/faq/gnupg-faq.html  \n[GitHub Pages]: https://pages.github.com/\n[11ty]: https://www.11ty.dev/  \n[Mail Test]: https://metacode.biz/openpgp/web-key-directory  \n[IETF Specification]: https://datatracker.ietf.org/doc/draft-koch-openpgp-webkey-service/ \n[OpenPgpWebKeyDirectory for .NET]: https://github.com/roughconsensusandrunningcode/wkd-dotnet  \n[Fabrizio Tarizzo]: https://www.fabriziotarizzo.org/",
+      "date_published": "2024-01-21T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/e2e-encryption.md"
+      },
+      "summary": "Web Key Directory rocks.",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/japan/",
+      "url": "https://renatoheeb.com/blog/posts/travel/japan/",
+      "title": "Japan",
+      "content_text": "Ein paar Dinge über Japan:\n* Shinkansen fahren beängstigend schnell.\n* Japan ist während meines Besuchs [gewachsen.](https://www.japantimes.co.jp/news/2023/11/07/japan/science-health/iwo-jima-volcano-new-isle/)\n* Viele Dinge bezahlt man Cash und meist an Automaten.\n* Apropos Automaten, die stehen in allen Formen, Farben und Varianten in der Gegend rum.\n* Englisch wird überraschenderweise noch eher \"selten\" gesprochen.\n* Toiletten sind oft mit einer Sitzheizung ausgestattet.\n\n## Tōkyō (東京)\n\n 40 Millionen Einwohner in und rund um Tokyo. Die Stadt ist riesig und in ein paar Tagen nicht zu fassen. Das Wetter meinte es gut mit mir, 27.5 Grad im November ist [aussergewöhnlich!](https://www.japantimes.co.jp/news/2023/11/07/japan/science-health/japan-november-warm-weather/)\n\n<a href=\"https://photos.app.goo.gl/1J2EpqPKCc9PTEB46\"><img src=\"https://i.ibb.co/W2vgbfZ/tokyo-tower-view.jpg\" alt=\"Tokyo\" border=\"0\"></a>\n\n## Osaka\n\nWenn du dachtest, dass Zürich einen unterirdischen Bahnhof hat 😅.\nDie Osaka Tigers gewannen bei meiner Ankunft die Baseball-Meisterschaft zum ersten mal seit [38 Jahren.](https://www.japantimes.co.jp/news/2023/11/06/japan/tigers-fans-osaka-celebrate/)\n\n<a href=\"https://photos.app.goo.gl/LuYG5fpzf5FcCMzv9\" target=\"_blank\"><img src=\"https://i.ibb.co/WDdCR4J/osaka.jpg\" alt=\"Osaka\" border=\"0\"></a>\n\n## Kyōto (京都)\n\nTourismus Destination neu definiert:\n\n<a href=\"https://photos.app.goo.gl/HUQ7QiuZjqxfTEAo7\" target=\"_blank\"><img src=\"https://i.ibb.co/NVM7GgL/kyoto.jpg\" alt=\"Kyoto\" border=\"0\"></a>\n\n## Nara\n\nLeider keine Bilder vom grossen Buddha Daibutsu, da fotografieren nicht erlaubt war.\nMan findet aber reichlich Bilder im Internet, da sich niemand an das Verbot hält.\n[Tōdai-ji\n](https://en.wikipedia.org/wiki/T%C5%8Ddai-ji)\n\n<a href=\"https://photos.app.goo.gl/PDbDFu3GuJD2xBJH9\" target=\"_blank\"><img src=\"https://i.ibb.co/D5fBzGc/nara.jpg\" alt=\"Nara\" border=\"0\"></a>\n\n## Hiroshima\n\nEindrücklich.\nMiyajima ist ein schönes Kontrastprogramm, mit einem Trail auf den Mount Misen.\n\n<a href=\"https://photos.app.goo.gl/EQULEG5d7kYkDfKP8\" target=\"_blank\"><img src=\"https://i.ibb.co/X5zxbTy/hiroschima.jpg\" alt=\"Hiroshima\" border=\"0\"></a>\n\n## Himeji\n\nKurzer Zwischenstopp auf dem Weg von Hiroshima nach Kobe, um das berühmte Himeji Castle zu besichtigen.\n\n<a href=\"https://photos.app.goo.gl/K2hwQhmjxJcDZMXg8\" target=\"_blank\"><img src=\"https://i.ibb.co/9p7NtD4/himeji.jpg\" alt=\"Himeji\" border=\"0\"></a>\n\n## Kobe\n\nKobe scheint sich nach dem grossen Hanshin Erdbeben 1995 gut erholt zu haben. Die erste Stadt in Japan, bei der man Leute auch bei rot über den Fussgängerstreifen gehen sieht 🚦⛔.\n\n<a href=\"https://photos.app.goo.gl/6Bcbwkf17LVk7XRPA\" target=\"_blank\"><img src=\"https://i.ibb.co/dfm3Pg6/kobe.jpg\" alt=\"Kobe\" border=\"0\"></a>",
+      "date_published": "2023-11-02T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/japan.md"
+      },
+      "summary": "Welcome to Japan",
+      "tags": [
+        "travel",
+        "country"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/maria/",
+      "url": "https://renatoheeb.com/blog/posts/tech/maria/",
+      "title": "Maria DB",
+      "content_text": "## Restore Backup\n\n```\n$ cd C:\\Program Files\\MySQL\\MySQL Workbench 8.0 CE\n$ mysql -u root -p\n\n$ mysql -h account.mysql.db.internal  -u account_user -p\n\nmysql> show databases;\nmysql> create database x;\nmysql> use x;\nmysql> show tables;\nmysql> source dump.sql;\n\n```\n\n## Backup\n```\nmysql -f -v -h account.mysql.db.internal -u dbusername -p\n\n```\n\n## mysqldump\n\n```\n$ mysqldump --help\nUsage: mysqldump [OPTIONS] database [tables]\n\n-h, --host=name (-h host.mysql.db.internal)\n-u, --user=name (-u database_user)\n--ignore-table=name (--ignore-table=x.watchdog)\n--ignore-table-data=name (--ignore-table-data=x.watchdog)\n\n# drupal example, see mysqldump.readme (drive/db)\n# clear cache upfront\n\nmysqldump -h account.mysql.db.internal -u account_name -p --ignore-table-data=db.watchdog --ignore-table-data=db.maillog db > dump.sql\n\n```\n\n## Functional\n\n### Date & Time\n```\nselect *, FROM_UNIXTIME(nfd.created)  from node_field_data nfd where nfd.nid = 40601\n```\n\n## Links & Notes  \n[mysqldump.guru](https://mysqldump.guru/what-is-mysqldump.html)",
+      "date_published": "2023-06-10T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/maria.md"
+      },
+      "summary": "Just some notes ...",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/samba/",
+      "url": "https://renatoheeb.com/blog/posts/tech/samba/",
+      "title": "Samba",
+      "content_text": "Samba\n\n[Samba Quick doc](https://docs.fedoraproject.org/en-US/quick-docs/samba/)\n\n## Install & dir prep\n\n```\n$ sudo dnf install samba\n$ sudo systemctl enable smb --now\n$ firewall-cmd --get-active-zones\n$ sudo firewall-cmd --permanent --zone=FedoraWorkstation --add-service=samba\n$ sudo firewall-cmd --reload\n\n# Create samba user\n$ sudo smbpasswd -a heebinho\n\n# SELinux!\n$ sudo setsebool -P samba_domain_controller on\n$ sudo setsebool -P samba_enable_home_dirs on\n\n# Directories\n$ sudo semanage fcontext --add --type \"samba_share_t\" \"/mnt/backup(/.*)?\"\n$ sudo restorecon -R /mnt/backup\n\n# Mount disk on startup\n\n```\n\n## smb.conf\n/etc/samba/smb.conf.example  \n/etc/samba/smb.conf\n\n```\n[global]\n  follow symlinks = yes\n  wide links = yes\n  unix extensions = no\n\n# Validate\n$ testparm smb.conf\n```\n\n## Troubleshoot\n\n```\n$ sudo systemctl restart smb\n\n$ smbstatus\n-> Protocol: SMB3_11\n\n$ sudo tail -f /var/log/samba/log.smbd\n\n$ ls -dZ /mnt/backup\n-> system_u:object_r:unlabeled_t:s0 /mnt/backup\n\n$ sudo semanage fcontext --add --type \"samba_share_t\" \"/mnt/backup(/.*)?\"\n$ sudo restorecon -R /mnt/backup\n-> system_u:object_r:samba_share_t:s0 /mnt/backup\n```",
+      "date_published": "2023-05-17T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/samba.md"
+      },
+      "summary": "Samba notes"
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/fedora38/",
+      "url": "https://renatoheeb.com/blog/posts/tech/fedora38/",
+      "title": "Fedora 38",
+      "content_text": "# Intro   \nArticle@Fedora Mag: [Fedora Magazine](https://fedoramagazine.org/wsl-fedora-33/)  \nA collection of utilities for WSL: [https://github.com/wslutilities/wslu](https://github.com/wslutilities/wslu)  \nCopr: [wslutilities/wslu](https://copr.fedorainfracloud.org/coprs/wslutilities/wslu/)  \nBrew: [Brew](https://fedoramagazine.org/using-homebrew-package-manager-on-fedora-linux/)\n\n## Get Fedora\n\n[Fedora 38](https://github.com/fedora-cloud/docker-brew-fedora/tree/38/x86_64)\n\n## Run Fedora\n* Extract\n* Imports the specified tar file as a new distribution.\n* Launch Fedora’s wsl instance as the root user.\n\n```\ncd c:\\distros\nmkdir fedora38\n.\"C:\\Program Files\\7-Zip\\7z.exe\" e fedora-38-x86_64.tar.xz\nwsl --import fedora38 c:\\distros\\fedora38 .\\fedora-38-x86_64.tar\nrm .\\fedora-38-x86_64.tar*\n\nwsl -d fedora38\n```\n\n## Setup Fedora basics\n\n* Update\n* Install packages & dependencies\n* Add user\n\n```\ndnf update\ndnf install wget curl sudo ncurses dnf-plugins-core dnf-utils passwd findutils\nuseradd -G wheel heebinho\npasswd heebinho\n```\n\n## Windows Registry & Terminal profile\n\n* Set default uid with ps (id -u)\n* Terminal profile\n\n```\nwsl -l -v\nGet-ItemProperty Registry::HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Lxss\\*\\ DistributionName | Where-Object -Property DistributionName -eq fedora38  | Set-ItemProperty -Name DefaultUid -Value 1000\n```\nCopy ubuntu profile and adjust parameters in windows terminal\n\n## Windows Integration\n\n* Add copr Repo (copr -> community projects)\n\n```bash\n$ sudo dnf copr enable wslutilities/wslu\n$ sudo dnf install wslu\n```\n\n## Setup Fedora further\n\n```bash\n$ sudo dnf install git nano vim \n$ sudo dnf groupinstall \"Development Tools\"  \n\n```\n\n/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"  \n\necho '# Set PATH, MANPATH, etc., for Homebrew.' >> /home/heebinho/.bash_profile  \necho 'eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)\"' >> /home/heebinho/.bash_profile  \neval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)\"  \n\nbrew install gcc  \n\nbrew search node  \nbrew info node@18  \nbrew list  \nbrew uninstall <formula>  \nbrew upgrade <formula>  \nbrew update  \n\nbrew install nvm \nmkdir ~/.nvm  \n\nAdd the following to /home/heebinho/.bash_profile or your desired shell configuration file:  \n```\n\n  export NVM_DIR=\"$HOME/.nvm\"\n  [ -s \"/home/linuxbrew/.linuxbrew/opt/nvm/nvm.sh\" ] && \\. \"/home/linuxbrew/.linuxbrew/opt/nvm/nvm.sh\"  # This loads nvm\n  [ -s \"/home/linuxbrew/.linuxbrew/opt/nvm/etc/bash_completion.d/nvm\" ] && \\. \"/home/linuxbrew/.linuxbrew/opt/nvm/etc/bash_completion.d/nvm\"  # This loads nvm bash_completion\n```\n\nsource .bash_profile  \nnvm ls-remote  \nnvm install Gallium  \nnvm ls  \n```\n->     v16.19.0\ndefault -> Gallium (-> N/A)\niojs -> N/A (default)\nunstable -> N/A (default)\nnode -> stable (-> v16.19.0) (default)\nstable -> 16.19 (-> v16.19.0) (default)\nlts/* -> lts/hydrogen (-> N/A)\nlts/argon -> v4.9.1 (-> N/A)\nlts/boron -> v6.17.1 (-> N/A)\nlts/carbon -> v8.17.0 (-> N/A)\nlts/dubnium -> v10.24.1 (-> N/A)\nlts/erbium -> v12.22.12 (-> N/A)\nlts/fermium -> v14.21.2 (-> N/A)\nlts/gallium -> v16.19.0\nlts/hydrogen -> v18.12.1 (-> N/A)\n```\n\nnvm alias default node\n->default -> node (-> v16.19.0)\n\nssh-keygen -t rsa -b 4096 -C heeb@fedora37\n\n/home/linuxbrew/.linuxbrew \n~/.linuxbrew)",
+      "date_published": "2023-05-14T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/fedora38.md"
+      },
+      "summary": "Fedora 38 on Windows with WSL and vscode",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/powershell/",
+      "url": "https://renatoheeb.com/blog/posts/tech/powershell/",
+      "title": "Powershell",
+      "content_text": "Terminals are a fast and elegant way to manage your system.\nBut who can remember all the commands and switches?\nThese are notes to my future self.\n\n## Install & Upgrade\n```\nwinget install --id Microsoft.Powershell --source winget\n```\n  \n[doc](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows)\n\n## Execute\n\n```\nstring script = File.ReadAllText(fi.FullName);\nusing var ps = PowerShell.Create();\nps.AddScript(script).Invoke();\n```\n\n## Chrome copy as ps\n\n```\n$session = New-Object Microsoft.PowerShell.Commands.WebRequestSession\n$session.UserAgent = \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36\"\n$session.Cookies.Add((New-Object System.Net.Cookie(\"Name\", \"2023-04-16-08\", \"/\", \".google.ch\")))\nInvoke-WebRequest -UseBasicParsing -Uri \"https://www.google.ch/\" `\n-WebSession $session `\n-Headers @{\n\"authority\"=\"www.google.ch\"\n  \"method\"=\"GET\"\n  \"path\"=\"/\"\n  \"scheme\"=\"https\"\n  \"accept\"=\"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7\"\n  \"accept-encoding\"=\"gzip, deflate, br\"\n  \"accept-language\"=\"en-GB,en-US;q=0.9,en;q=0.8,de;q=0.7\"\n  \"cache-control\"=\"no-cache\"\n  ...\n}\n```\n\n### Save response\n\n```\n$response = Invoke-WebRequest ...\n$stream = [System.IO.StreamWriter]::new('.\\response.json', $false, [System.Text.Encoding]::UTF8)\ntry {\n    $stream.Write($response.Content)\n} finally {\n    $stream.Dispose()\n}\n```",
+      "date_published": "2023-04-15T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/powershell.md"
+      },
+      "summary": "Notes",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/11ty/",
+      "url": "https://renatoheeb.com/blog/posts/tech/11ty/",
+      "title": "Go for 11ty",
+      "content_text": "### Intro\ncoming soon (probably 😅)\n\n[Highlight.js](https://highlightjs.org/download)  \n[Markdown-it](https://github.com/markdown-it/markdown-it#syntax-highlighting)  \n[Markdown cheatsheet](https://markdown-it.github.io/)",
+      "date_published": "2022-12-12T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/11ty.md"
+      },
+      "summary": "Switching from wyam to 11ty",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/drush/",
+      "url": "https://renatoheeb.com/blog/posts/tech/drush/",
+      "title": "Drush",
+      "content_text": "## Drush Setup\n\n```\nvendor/bin/drush --version\nddev drush describe\n\n```\n\n## Drush functional\n\n```\n$ drush status\n```\n\n### Modules\n```\n$ drush pm:list\n$ drush pm:list --filter \"Date\"\n\n# uninstall module\n$ drush pmu drupalauth4ssp\n$ COMPOSER_MEMORY_LIMIT=-1 drush pmu drupalauth4ssp\n\n```\n\n### Routes\n```\n$ drush core:route | grep mail\n$ drush core:route | grep manage/{taxonomy_vocabulary}/overview\n\nreturn Url::fromRoute('entity.taxonomy_vocabulary.overview_form')\n    ->setRouteParameter('taxonomy_vocabulary', $taxonomy)\n    ->toString();\n\n$ drush route --path=https://www.ride-mtb.com/de/admin/structure/webform/manage/buchung_huettentour/submission/1445\n\n```\n\n### Config\n```\n$ drush config:get user.role.api\n```\n\nConfig edit\n```\n$ drush config:edit user.role.api\n:wq\n```\n\nDelete config key\n```\n$ drush config:delete core.extension module.clever_reach\n$ drush config:delete clever_reach.settings\n```\n\n### Config export\n\n```\n\n$ drush config:export --help\n\n# Status\ndrush config:status\n\n# Export to site's config directory\ndrush config:export\n\n# Show diff upfront and affirm upfront\ndrush config:export --diff\n\n# Export to specific directory\ndrush config:export --destination=config_backup\n\n# Export specific config\ndrush config:get views.view.touren > touren.yml\n\n```\n\n### PHP CLI\n\n```\n$ drush php:cli\n\n>$storage = \\Drupal::entityTypeManager()->getStorage('commerce_payment');\n\n>$payment = $storage->create([\n    'type' => 'payment_default',\n    'payment_gateway' => 'wallee_master_visa_domain_com',\n    'order_id' => 33333,\n    'remote_id' => '183333333',\n ]);\n\n>$payment->set('state', 'completed');\n\n>$payment->set('remote_state', 'completed');\n\n>$payment->set('amount', new \\Drupal\\commerce_price\\Price('77.77', 'CHF'));\n\n> $payment->save();\n= 1\n\n```\n\n### Delete locked field\n\n```\n$ drush php:cli\n\n$field = \\Drupal::entityTypeManager()->getStorage('field_config')->load('user.user.field_cleverreach_subscribed');\n> $field->delete();\n```\n\n### Scripts\n\n```\n<?php\n/**\n * @file\n * Script to help cleanup the not existing permissions from your roles.\n *\n * @code\n * drush scr clean_permissions.php\n * drush -y cex\n * @endcode\n *\n * @see https://www.drupal.org/node/3193348\n */\n$entity_type_manager = \\Drupal::entityTypeManager();\n$permissions = array_keys(\\Drupal::service('user.permissions')->getPermissions());\n/** @var \\Drupal\\user\\RoleInterface[] $roles */\n$roles = $entity_type_manager->getStorage('user_role')->loadMultiple();\nforeach ($roles as $role) {\n  $role_permissions = $role->getPermissions();\n  $differences = array_diff($role_permissions, $permissions);\n  if ($differences) {\n    foreach ($differences as $permission) {\n      $role->revokePermission($permission);\n    }\n    $role->save();\n  }\n}\n\n$ drush scr clean_permissions.php\n```\n\n## Links und Referenzen\n[Drush commands]  \n\n[Drush commands]: https://www.drush.org/12.x/commands/all/",
+      "date_published": "2022-12-12T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/drush.md"
+      },
+      "summary": "Drupal shell",
+      "tags": [
+        "tech",
+        "notes"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/fedora37/",
+      "url": "https://renatoheeb.com/blog/posts/tech/fedora37/",
+      "title": "Fedora 37",
+      "content_text": "# Intro   \n[Fedora Magazine](https://fedoramagazine.org/wsl-fedora-33/)  \n[https://github.com/wslutilities/wslu](https://github.com/wslutilities/wslu)  \n[wslutilities/wslu](https://copr.fedorainfracloud.org/coprs/wslutilities/wslu/)\n[Brew](https://fedoramagazine.org/using-homebrew-package-manager-on-fedora-linux/)\n\n```\nhttps://github.com/fedora-cloud/docker-brew-fedora/tree/37/x86_64\n\nwsl --import fedora37 c:\\distros\\fedora37 C:\\Users\\renato\\Downloads\\fedora-37-x86_64.tar\n\nwsl -d fedora37\nwsl -l -v\n\nGet-ItemProperty Registry::HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Lxss\\*\\ DistributionName | Where-Object -Property DistributionName -eq fedora37  | Set-ItemProperty -Name DefaultUid -Value 1000\n```\n\n```bash\n\n[heebinho@thinktank ~]$ sudo dnf copr enable wslutilities/wslu\n[sudo] password for heebinho:\nEnabling a Copr repository. Please note that this repository is not part\nof the main distribution, and quality may vary.\n\nThe Fedora Project does not exercise any power over the contents of\nthis repository beyond the rules outlined in the Copr FAQ at\n<https://docs.pagure.org/copr.copr/user_documentation.html#what-i-can-build-in-copr>,\nand packages are not held to any quality or security level.\n\nPlease do not file bug reports about these packages in Fedora\nBugzilla. In case of problems, contact the owner of this repository.\n\nDo you really want to enable copr.fedorainfracloud.org/wslutilities/wslu? [y/N]: y\nRepository successfully enabled.\n\n```\n\nsudo dnf install git  \nsudo dnf install nano vim \nsudo dnf groupinstall \"Development Tools\"  \n\n/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"  \n\necho '# Set PATH, MANPATH, etc., for Homebrew.' >> /home/heebinho/.bash_profile  \necho 'eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)\"' >> /home/heebinho/.bash_profile  \neval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)\"  \n\nbrew install gcc  \n\nbrew search node  \nbrew info node@18  \nbrew list  \nbrew uninstall <formula>  \nbrew upgrade <formula>  \nbrew update  \n\nbrew install nvm \nmkdir ~/.nvm  \n\nAdd the following to /home/heebinho/.bash_profile or your desired shell configuration file:  \n```\n\n  export NVM_DIR=\"$HOME/.nvm\"\n  [ -s \"/home/linuxbrew/.linuxbrew/opt/nvm/nvm.sh\" ] && \\. \"/home/linuxbrew/.linuxbrew/opt/nvm/nvm.sh\"  # This loads nvm\n  [ -s \"/home/linuxbrew/.linuxbrew/opt/nvm/etc/bash_completion.d/nvm\" ] && \\. \"/home/linuxbrew/.linuxbrew/opt/nvm/etc/bash_completion.d/nvm\"  # This loads nvm bash_completion\n```\n\nsource .bash_profile  \nnvm ls-remote  \nnvm install Gallium  \nnvm ls  \n```\n->     v16.19.0\ndefault -> Gallium (-> N/A)\niojs -> N/A (default)\nunstable -> N/A (default)\nnode -> stable (-> v16.19.0) (default)\nstable -> 16.19 (-> v16.19.0) (default)\nlts/* -> lts/hydrogen (-> N/A)\nlts/argon -> v4.9.1 (-> N/A)\nlts/boron -> v6.17.1 (-> N/A)\nlts/carbon -> v8.17.0 (-> N/A)\nlts/dubnium -> v10.24.1 (-> N/A)\nlts/erbium -> v12.22.12 (-> N/A)\nlts/fermium -> v14.21.2 (-> N/A)\nlts/gallium -> v16.19.0\nlts/hydrogen -> v18.12.1 (-> N/A)\n```\n\nnvm alias default node\n->default -> node (-> v16.19.0)\n\nssh-keygen -t rsa -b 4096 -C heeb@fedora37\n\n/home/linuxbrew/.linuxbrew \n~/.linuxbrew)",
+      "date_published": "2022-12-12T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/fedora37.md"
+      },
+      "summary": "Fedora 37 on Windows with WSL and vscode",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/outdoor/pizol/",
+      "url": "https://renatoheeb.com/blog/posts/outdoor/pizol/",
+      "title": "Pizol",
+      "content_text": "<a href=\"https://photos.app.goo.gl/y9tQRpqnwYiPv99y5\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]<br><span>--> Album Pizol</span></a>\n\nBike & Hike Pizol. \n<i class=\"fa fa-bicycle\" aria-hidden=\"true\"></i>\n<i class=\"fa fa-heartbeat\" aria-hidden=\"true\"></i>\n\n<iframe height='405' width='590' frameborder='0' allowtransparency='true' scrolling='no' src='https://www.strava.com/activities/3751543447/embed/3d9b2c652df656b904c51fcb44514994b49c803c'></iframe>",
+      "date_published": "2020-07-24T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/outdoor/pizol.md"
+      },
+      "summary": "Chur - Pizol Bike & Hike"
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/cs-using/",
+      "url": "https://renatoheeb.com/blog/posts/tech/cs-using/",
+      "title": "A functional approach to the using statement in C#",
+      "content_text": "### Intro\nLately I participated in a job interview and was questioned about the C# 8 \"using declaration\":\n\n```csharp\nstring lines=@\"This is line one\nThis is line two\";\n\nusing var reader = new StringReader(lines);\nstring? item;\ndo {\n    item = reader.ReadLine();\n    Console.WriteLine(item);\n} while(item != null);\n```\nI'm pretty familiar with the \"using statement\" and the underlying concept, but didn't know about the new \"using declaration\" which was introduced in C# 8 and failed to answer the question, whether a given code snippet will compile or not. When you're not familiar with the new approach, you'll miss the braces and you'll think the Roslyn compiler will fail.\n\nWhile I was reading a few articles about the motivation, the scope and the pro and cons of the using declaration I realized that nobody mentioned alternative approaches to the underlying challenge - to encapsulate setup and teardown operations.\n\nInterestingly enough I'm currently reading [\"Functional Programming in C#\"](https://www.manning.com/books/functional-programming-in-c-sharp) and the author Enrico Buonanno shows in an inspiring way, how to encapsulate setup and teardown operations into a HOF (Higher Order Function) to avoid code duplication. \n\nIn the following blog post I'll discuss some aspects of the using keyword and introduce \"A functional approach to the using statement in C#\".\n\nIf you're up to more than an introduction, I totally recommend the aforementioned book Functional Programming in C#.\n\n<a href=\"https://www.manning.com/books/functional-programming-in-c-sharp\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]</a>\n\nYou can find the repository with the following illustrations on GitHub: [https://github.com/heebinho/fp-using](https://github.com/heebinho/fp-using)\n\n### First off, using vs using\nC# has different meanings for the using keyword, which in my opinion isn't ideal but not to bad either, because the meaning is pretty obvious in relation to it's context.\n\nusing directive:\n```csharp\nusing System;\n```\nusing alias directive:\n```csharp\nusing Excel = Microsoft.Office.Interop.Excel;\n```\nusing static directive:\n```csharp\nusing static System.Math;\n\npublic double Circumference\n    => PI * 2 * Radius\n```\nusing static enables unqualified access to the static members and was introduced in C# 6 to improve readability.  \n(PI in the above example)\n\nAs mentioned in the introduction C# 8 introduced the using declaration which is related to the following using statement:\n\n```csharp\nstring manyLines=@\"This is line one\nThis is line two\";\n\nusing (var reader = new StringReader(manyLines))\n{\n    string? item;\n    do {\n        item = reader.ReadLine();\n        Console.WriteLine(item);\n    } while(item != null);\n}\n```\nPretty similar to the using declaration showed in the beginning. The using declaration just doesn't require the braces. So I guess many developers will prefer the new using declaration to improve readability. But what happens under the hood ...\n\n### Disposing Resources with the traditional using statement\n\nThe primary use of the IDisposable interface is to release unmanaged resources. You can use the using statement instead of explicitly calling Dispose() yourself as illustrated in the following example:\n\n```csharp\nusing System;\nusing Xunit;\n\npublic class DisposableResource : IDisposable\n{\n    private bool disposed = false;\n\n    public void Dispose()\n    {\n        Console.WriteLine($\"Dispose {T}\");\n        disposed = true;\n    }\n    public void Do() => TryWrite();\n\n    void TryWrite()\n    {\n        if (disposed) throw new ObjectDisposedException(\"object disposed.\");\n        Console.WriteLine($\"Write: {T}\");\n    }\n\n    public int T => DateTime.Now.Millisecond;\n}\n\npublic class DisposableResourceTest\n{\n    [Fact]\n    public void ShouldDisposeRessource()\n    {\n        var resource = new DisposableResource();\n        Action a = () => resource.Do();\n        using (resource){ a(); }\n        Assert.Throws<ObjectDisposedException>(a);\n    }\n}\n```\n\n```bash\n$ dotnet test --filter \"DisposableResourceTest\"\n-->\nA total of 1 test files matched the specified pattern.\nWrite: 637291702458775586\nDispose: 637291702458872992\n\nTest Run Successful.\nTotal tests: 1\n     Passed: 1\n```\n\nIf you look at the output, you can see that the Dispose() method was called. The compiler wraps the operations of the using block in a try/finally block.\nYou can verify it, if you look at the generated IL code:\n\n```csharp\n.try\n  {\n    //e.g\n    IL_0019:  leave.s    IL_0026\n  }  // end .try\n  finally\n  {\n    IL_001b:  ldloc.0\n    IL_001c:  brfalse.s  IL_0025\n    IL_001e:  ldloc.0\n    IL_001f:  callvirt   instance void [mscorlib]System.IDisposable::Dispose()\n    IL_0024:  nop\n    IL_0025:  endfinally\n  }  // end handler\n```\n\nYou can see the try/finally block and the call of the Dispose() method.\n<!-- \n### Scope\n\nWith the using declaration, you don't introduce an extra block of nested code. Instead, you declare the instance as you would any other, preceding it with the using keyword:\n\n```csharp\nusing var reader = new StringReader(\"using\");\n```\n\nThis raises the question, when will the Dispose() method be called? -->\n\n### Functional approach\n\nWhen we use the using statement or the using declaration we don't need to wrap our code into a try/finally block and we don't need to call the Dispose() method ourselves. In essence there are three steps which are executed in the following order:\n\n1. Acquiring a resource implementing IDisposable\n2. Execute operations in scope {}\n3. Dispose resource\n\nWhereas the first and the last step are always identical i.e. boilerplate. We can raise the abstraction level and use a function f() to represent the required operations and the terms setup/teardown to contrive a common use case for a HOF:\n\n1. Setup\n2.   f()\n3. Teardown\n\nC# supports functions as first-class values, which means that we can write a function f() that takes an IDisposable and a function g() as arguments:\n\n> g: IDisposable -> R  \n> f: (IDisposable, g()) -> R  \n> f: (IDisposable, (IDisposable -> R)) -> R\n\nA possible implementation could look like this:\n\n```csharp\npublic static R Using<TDisp, R>(TDisp disposable\n    , Func<TDisp, R> func) where TDisp : IDisposable\n{\n    using (var disp = disposable) return func(disp);\n}\n```\n\nOr now, that we know that the compiler will call the Dispose() method in the finally block, we could remove the using keyword entirely:\n\n```csharp\npublic static R Using<TDisp, R>(TDisp disposable\n    , Func<TDisp, R> func) where TDisp : IDisposable\n{\n        try\n        {\n            return func(disposable);\n        }\n        finally\n        {\n            disposable?.Dispose();\n        }\n}\n```\n\nThis generic Using method takes two arguments - a disposable resource, and a function to be executed before the resource is disposed.\nNow we have everything in place to take advantage of the Using HOF:\n\n```csharp\npublic class DisposableResourceTest\n{\n    [Fact]\n    public void ShouldDisposeRessourceFP()\n    {\n        var resource = new DisposableResource();\n        Action<DisposableResource> a = (r) => resource.Do();\n\n        //An extension method which turns an Action<T> into a Func<T, R>\n        Func<DisposableResource, Unit> f = a.ToFunc(); \n\n        //Now we can use our Using method as intended\n        Using(resource, f); \n\n        //The resource is disposed and should throw an ObjectDisposedException\n        Assert.Throws<ObjectDisposedException>(()=>resource.Do());\n    }\n}\n```\nIn the above example you can see, that it is pretty straightforward to leverage the custom Using function. One side note: The Using function expects a function as the second argument and not an action, this is why we have to transform the Action\\<T\\> into a Function<T, Unit> with the help of the ToFunc() extension method:\n\n```csharp\nusing System;\nusing Unit = System.ValueTuple;\nusing static F;\n\npublic partial static class F{\n    public static Unit Unit() => default(Unit);\n}\n\npublic static class ActionExtensions{\n    public static Func<Unit> ToFunc(this Action action)\n        => () => { action(); return Unit(); };\n    \n    public static Func<T, Unit> ToFunc<T>(this Action<T> action)\n        => (t) => { action(t); return Unit(); };\n}\n```\nThe Unit() method returns a System.ValueTuple and means \"no return value\".\n\n### Closing thoughts\n\nAlthough it feels a bit radical it's definitely an elegant solution to a recurring problem and has some advantages:\n\n* No code duplication\n* Separation of concerns\n* Conciseness\n\nThere are also some downsides:\n\n* It feels more complex, especially if you're not used to fp\n* Increased stack use\n\nFor me there's conceptually much more to learn in the fp world and presumably I'll write about some topics in the future.",
+      "date_published": "2020-07-15T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/cs-using.md"
+      },
+      "summary": "Using HOF's to encapsulate setup and teardown",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/outdoor/falknis/",
+      "url": "https://renatoheeb.com/blog/posts/outdoor/falknis/",
+      "title": "Falknis",
+      "content_text": "<a href=\"https://photos.app.goo.gl/gLCr28YmkijZBCNC8\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]<br><span>--> Album Falknis</span></a>\n\nBike & Hike from Chur to the Falknis. \n<i class=\"fa fa-bicycle\" aria-hidden=\"true\"></i>\n<i class=\"fa fa-heartbeat\" aria-hidden=\"true\"></i>\n\n<iframe height='405' width='590' frameborder='0' allowtransparency='true' scrolling='no' src='https://www.strava.com/activities/3643323698/embed/1f57807c5fa39d29c62dd11875320eb71ad064ee'></iframe>",
+      "date_published": "2020-06-21T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/outdoor/falknis.md"
+      },
+      "summary": "Chur - Falknis Bike & Hike"
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/termux/",
+      "url": "https://renatoheeb.com/blog/posts/tech/termux/",
+      "title": "Termux, a cli at your fingertips",
+      "content_text": "### Intro\nWhile I was looking for an Android Git client and a Markdown editor I came across the  [Termux](https://termux.com) project.\n\n> Termux is an Android terminal emulator and Linux environment app that works directly with no rooting or setup required.  \n A minimal base system is installed automatically - additional packages are available using the APT package manager.\n\nSounds amazing. To good to be true?\n\n### Setup\nThe setup was as easy as promised. Just install the Termux app from the play store and use the integrated package manager to install git and vim. Don't forget to setup your git config appropriately:\n```\n$ pkg install git\n$ pkg install vim\n$ git config --global user.name \"Renato\"\n$ git config --global user.email \"...\"\n\n```\n\n### Usage\nNow you can use the cli, git and vim to create and edit your blog posts on the go without your notebook.\n* Clone your repo. \n* Create a new Markdown file from a template. \n* Use vim to edit your blog post.\n* ...\n```bash\n$ git clone https://github.com/heebinho/heebinho.github.io.git\n$ cp input/posts/template.md input/posts/newblogpost.md\n$ vim input/posts/newblogpost.md\n$ git add input/posts/newblogpost.md\n$ git commit -m \"new blog post\"\n$ git push\n\n```\n\nIf you've never used vim before, you should probably run the vimtutor first to get a basic understandig of how to navigate, save and most importantly exit vim:\n```bash\n$ vimtutor\n```\n\n### Conclusion\nAmazing app. Probably I won't use it to often, but it's a great tool at your fingertips.\n\nHere you can see Termux in action:\n\n<iframe width=\"560\" height=\"315\" src=\"https://www.youtube-nocookie.com/embed/ML5adkmaXi4\" frameborder=\"0\" allow=\"accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>",
+      "date_published": "2020-06-19T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/termux.md"
+      },
+      "summary": "Creating a blog post from your android mobile",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/outdoor/alp-mora/",
+      "url": "https://renatoheeb.com/blog/posts/outdoor/alp-mora/",
+      "title": "Gletschermühlen",
+      "content_text": "<a href=\"https://photos.app.goo.gl/M5pPxQDaeBuUU51T6\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]<br><span>--> Album Gletschermühlen</span></a>\n\nNot an insider but a promised gem. Beautiful alternating views into the Domleschg and into the Surselva valleys.\n\"Strudeltöpfe\" is quite a bit misleading because it's extremly cold - challenge accepted.\n\n<iframe height='405' width='590' frameborder='0' allowtransparency='true' scrolling='no' src='https://www.strava.com/activities/3607607313/embed/fe592d25e2d9a520b2da19f8b18782afee512a5d'></iframe>",
+      "date_published": "2020-06-14T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/outdoor/alp-mora.md"
+      },
+      "summary": "Bike & Hike Gletschermühlen"
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/outdoor/calanda/",
+      "url": "https://renatoheeb.com/blog/posts/outdoor/calanda/",
+      "title": "Calanda",
+      "content_text": "<a href=\"https://photos.app.goo.gl/a8NBGN6xkT7CJLPGA\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]<br><span>--> Album Calanda</span></a>\n\nHike to the summit of the Calanda.\n\n<iframe height='405' width='590' frameborder='0' allowtransparency='true' scrolling='no' src='https://www.strava.com/activities/3542251125/embed/b4554e05f370e6de69da317a7d7926a1b2be3200'></iframe>",
+      "date_published": "2020-06-10T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/outdoor/calanda.md"
+      },
+      "summary": "Calanda"
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/duplo/",
+      "url": "https://renatoheeb.com/blog/posts/tech/duplo/",
+      "title": "Duplo",
+      "content_text": "### Intro\nWhile I was traveling I used my GoPro to take some pictures and videos. After importing, my files were synced automatically to my google drive. After syncing I removed the files from my notebook and from my cam.\nTo delete the files from my cam I used the GoPro Quick software.\nThe \"Delete All\" function didn't work properly and I reimported the same files over and over. Google's backup and sync tool didn't care and created copies of the same files. \n\nThe only difference was the creation date attribute of a particular file. In the end I had many duplicates which were using up valuable storage.\nI didn't find a free tool to clean up the mess in a timely manner, so I decided to do it programmatically.\nBe aware that's a straightforward solution to my particular use case, which is not optimized for speed.\nYou can find the repo on [github][1]\n\n### Access Google Drive API\nThere's a pretty good [Quickstart guide][2] which explains, how to access your files using C#/.Net.\nWhen you want to delete files as well, you'll need to add the appropriate OAuth 2 scopes when initializing the connection.\nThe Drive scope should grant you the permissions to delete files:\n```csharp\n//\n// Summary:\n//     See, edit, create, and delete all of your Google Drive files\npublic static string Drive;\n\nstatic readonly string[] Scopes = { DriveService.Scope.Drive, DriveService.Scope.DriveMetadata};\n```\n\n### Querying & Grouping\nI'm not aware of any api method which would allow me to remove duplicates. So the basic idea is to obtain a list of all files and then group the duplicates together.\nThe maximum page size is 1000 and I'm only interested in the specified mime types. Execute the query until you have a complete list of your files:\n\n```csharp\n  FilesResource.ListRequest listRequest = service.Files.List();\n  listRequest.PageSize = 1000;\n  listRequest.Fields = \"*\";\n  listRequest.Q = \"mimeType = 'image/png' or mimeType = 'video/mp4'\";\n  ...\n  do {\n    ...\n    fileList = listRequest.Execute();\n    files = files.Concat(fileList.Files).ToList();\n  } while (fileList.NextPageToken != null);\n```\nThen group the files by their name and size:\n```csharp\nvar fileGroups = files\n    .GroupBy(g => new { g.Name, g.Size })\n    .Where(c => c.Count() > 1);\n```\n\n### Identify all duplicates\nWith all groups available it's straightforward to identify all duplicates.\nGo through all groups, identify the original file and collect all others for deletion:\n\n```csharp\nvar origin = group.OrderBy(o => o.CreatedTimeRaw).FirstOrDefault();\n\nforeach (var file in group) {\n    string indicatorSign = \"+\";\n    if (file.Id != origin.Id) {\n        duplicates.Add(file);\n        indicatorSign = \"-\";\n    }\n}\n```\n\n### Deleting\nAll duplicates are identified and stored in a list - let's delete them:\n\n```csharp\nlong? total = 0;\nforeach (var duplicate in duplicates) {\n    total += duplicate.Size;\n    service.Files.Delete(duplicate.Id).Execute();\n}\n```\n### Execution\nWhen executing you'll need to grant permissions according to the submitted OAuth scopes:\n\n[Embedded image omitted]\n\nWhile executing you'll get some feedback on the console, which is also written into a simple log file.\nIn the end the number of deleted bytes is displayed as well - in my case nearly 60 Gigabyte:\n</p>\n\n[Embedded image omitted]\n\n  [1]: https://github.com/heebinho/duplo\n  [2]: https://developers.google.com/drive/api/v3/quickstart/dotnet",
+      "date_published": "2020-04-26T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/duplo.md"
+      },
+      "summary": "Eliminate duplicates in your google drive",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/outdoor/montalin/",
+      "url": "https://renatoheeb.com/blog/posts/outdoor/montalin/",
+      "title": "Montalin",
+      "content_text": "<a href=\"https://photos.app.goo.gl/jQQwmCC2t75BQmQS7\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]<br><span>--> Album Montalin</span></a>",
+      "date_published": "2020-04-24T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/outdoor/montalin.md"
+      },
+      "summary": "Fürhörnli, Montalin"
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/blazor-on-github/",
+      "url": "https://renatoheeb.com/blog/posts/tech/blazor-on-github/",
+      "title": "Blazor hosted on github-pages",
+      "content_text": "### Intro\nWhile deploying my first \"Blazor webassembly\" app to \"GitHub pages\" I ran into some minor troubles.\nThe following notes may be helpful for someone else.\n\n### Blazor webassembly\nBlazor is a web framework using C#, Razor and HTML that runs in the browser with WebAssembly.\nYou can find more information on [https://blazor.net][1]\n\n### GitHub Pages\nGitHub Pages allows you to publish your website for free, hosted directly from your GitHub repository. Just edit, push, and your changes are live.\nYou can find more information on [https://pages.github.com][2]\n\n### Bypassing Jekyll\nGitHub Pages is using the static site generator [Jekyll][3] to publish your site.\nWhen publishing your Blazor app you'll end up with a folder named _framework.\nThe problem is that Jekyll won't process that _framework folder because it starts with an underscore:\n\n> Every file or directory beginning with the following characters: ., _ , # or ~ in the source directory will not be included in the destination folder  \n\nTo circumvent that problem you can add a file with the name .nojekyll to the root directory of your repo. ([Bypass Jekyll][4])\n\n### Hosting on Subdirecotry and SPA Routing\nI already use a static site generator and publish to the root directory of the master branch. So my Blazor experiment has to go into a subdirectory. To get your app up and running you'll have to set the base as follows:\n\n```html\n<base href=\"/subdirectory/\" />\n```\nIf you're lucky you can reach your Blazor app now. But you can't reach for example domain.com/subdirectory/counter because GitHub Pages doesn't natively support single page apps. You can use a straightforward solution from [rafrex][5] to overcome this routing issue. Just add a custom [404.html][6] to the root directory of your master branch.\nDont't forget to adjust the segment count in the script:\n\n```javascript\nvar segmentCount = 1;\n\nvar l = window.location;\nl.replace(\n  l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +\n  l.pathname.split('/').slice(0, 1 + segmentCount).join('/') + '/?p=/' +\n  l.pathname.slice(1).split('/').slice(segmentCount).join('/').replace(/&/g, '~and~') +\n  (l.search ? '&q=' + l.search.slice(1).replace(/&/g, '~and~') : '') +\n  l.hash\n);\n```\nOne last thing to do - add the following script to your index.html:\n\n```javascript\n<script type=\"text/javascript\">\n  // Single Page Apps for GitHub Pages\n  // https://github.com/rafrex/spa-github-pages\n  // Copyright (c) 2016 Rafael Pedicini, licensed under the MIT License\n  // ----------------------------------------------------------------------\n  (function(l) {\n    if (l.search) {\n      var q = {};\n      l.search.slice(1).split('&').forEach(function(v) {\n        var a = v.split('=');\n        q[a[0]] = a.slice(1).join('=').replace(/~and~/g, '&');\n      });\n      if (q.p !== undefined) {\n        window.history.replaceState(null, null,\n          l.pathname.slice(0, -1) + (q.p || '') +\n          (q.q ? ('?' + q.q) : '') +\n          l.hash\n        );\n      }\n    }\n  }(window.location))\n</script>\n```\n\n### Failing integrity checks\nI use Azure DevOps pipelines to publish my [Wyam][7] site. When I integrated my Blazor app I ended up with failing integrity checks when trying to access it. Probably because I've used a Windows image where the git config option core.autocrlf option was set to true. You can find possible solutions and background informations here: [https://github.com/dotnet/aspnetcore/issues/19796][8]\n\n  [1]: https://blazor.net/\n  [2]: https://pages.github.com/\n  [3]: https://jekyllrb.com/\n  [4]: https://github.blog/2009-12-29-bypassing-jekyll-on-github-pages/\n  [5]: https://github.com/rafrex/spa-github-pages#readme\n  [6]: https://github.com/rafrex/spa-github-pages/blob/gh-pages/404.html\n  [7]: https://wyam.io\n  [8]: https://github.com/dotnet/aspnetcore/issues/19796",
+      "date_published": "2020-04-21T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/blazor-on-github.md"
+      },
+      "summary": "Blazor Webassembly",
+      "tags": [
+        "tech"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/new-zealand/",
+      "url": "https://renatoheeb.com/blog/posts/travel/new-zealand/",
+      "title": "New Zealand",
+      "content_text": "Auckland, Coromandel, Taupo, Forgotten World, Wellington, West Coast, Christchurch\n\n<a href=\"https://photos.app.goo.gl/eMsz1TTy4fTt2Mw66\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]<br><span>--> Album New Zealand</span></a>",
+      "date_published": "2020-04-04T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/new-zealand.md"
+      },
+      "summary": "Töff-Tour durch Neuseeland",
+      "tags": [
+        "travel",
+        "classics"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/australia/",
+      "url": "https://renatoheeb.com/blog/posts/travel/australia/",
+      "title": "Australia",
+      "content_text": "## Von Sydney nach Melbourne\n\nSydney, Grand Pacific Drive, Canberra, Great Alpine Road, Melbourne\n\n<a href=\"https://photos.app.goo.gl/ag8LP9wyHh6Mq4WV6\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]<br><span>--> Album Sydney to Melbourne</span></a>\n\n## Von Melbourne nach Adelaide\n\nMelbourne, Great Ocean Road, Mount Gambier, Adelaide\n\n<a href=\"https://photos.app.goo.gl/v2Qv8LDjjVKTjyTW9\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]<br><span>--> Album Melbourne to Adelaide</span></a>\n\n## Von Adelaide nach Perth und zurück nach Sydney\n\n<a href=\"https://photos.app.goo.gl/SVAzSU4Ck6tVUUfg7\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]<br><span>--> Album Adelaide to Perth and back</span></a>",
+      "date_published": "2020-01-03T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/australia.md"
+      },
+      "summary": "Mit dem Auto durch Australien",
+      "tags": [
+        "travel",
+        "classics",
+        "country"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/vietnam/",
+      "url": "https://renatoheeb.com/blog/posts/travel/vietnam/",
+      "title": "Vietnam",
+      "content_text": "<a href=\"https://photos.app.goo.gl/ZpPuYp8EKuwc9D8e7\" target=\"_blank\" style=\"border:0;\">[Embedded image omitted]<br><span>--> Vietnam</span></a>",
+      "date_published": "2019-12-15T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/vietnam.md"
+      },
+      "summary": "Phu Quoc, Can Tho, Saigon, Nha Trang, Da Nang, Hanoi",
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/cambodia/",
+      "url": "https://renatoheeb.com/blog/posts/travel/cambodia/",
+      "title": "Cambodia",
+      "content_text": "<!-- \n![Cambodia](https://lh3.googleusercontent.com/bCxYYJKJJjENTX1BtWmOy7zvpy4g0FaHBWDYZWMqOtg1Z2XUUoSDi9r3cQm581Y7m9BduSnYmpUESG5pQANAra8jjeGInpty4VBa7YeFbiIa70Zz1VrKO29bMXfbjNlPRc3AGL2tvOoDDniH2bW9-O3AC0Blhf0hZ4M5lIzKgnA-KC-YUZbOLRQNQt8EjNB0IpABf4BbYC4hv7blEovp1SZWIY0IioyXwd8uvC_tB5vppXiFhtyWUcSuurWHQPKuaKm3BeARYvnHCCqt_w_7Zx0BAxgQj8P-dLU7P5Ju2R4j0Xfwo6ceqaYazwCmO788q3ShAI1xpRKVNkYlP61sIGCiVpQRp_rrkCKOqJm_TQoGZaG81Dgbse16wMc4JZO8ArZqSDbO2o2yzZRQ064ImQe3K9ApR6dke5HEWuUEKoVxIt1dtKDLdBPfe292jfpJEqeA7Hn4Q-rFoakwHgi0Ih21c84FKEnTP9WgDH2Ruh9d5k01CPYFoF1CI-2Lqvg2zVDzWXQ-EZKkBXKdLEmVUYcZ9hd5LUsu0aJya-LBwhLVg0IKGdq2zOYqZSrf54_7xZ5ZrAM-XdvhllRgtQNqTm75zq8tZgSzbtCjO8sLssHvcOvK9tnHkVjlsqq_MU14N34r8YrlkLtG88t3JUqZlPczgf-p4vMkpqHTqZxxzE_t9rRaj1j4f5mi=s217-p-k-no)   -->\n<a href=\"https://photos.app.goo.gl/cxCFpsDC8MyD6kFu5\" target=\"_blank\">--> Album Cambodia</a>",
+      "date_published": "2019-11-21T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/cambodia.md"
+      },
+      "summary": "Angkor Wat, Siem Reap, Phnom Penh, Kep",
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/thailand/bangkok-II/",
+      "url": "https://renatoheeb.com/blog/posts/travel/thailand/bangkok-II/",
+      "title": "Bangkok II",
+      "content_text": "<!-- ![Bangkok II](https://lh3.googleusercontent.com/6Ii1h2FhwjoV0_rRCRX8NjlznUxYv7kWiWVsWHRzld59Tn1AF4X-u86xRu3mITkqpaSNrRrL2vgY3qX7ZROfBEer_Catae7Iv9KTswWHAgrJwGIPDBC09HweZcBWunkiCx4EWAgQ6CHhjbQfJbYOl35IJEgLcg2z-ZdRqAVOJp4IYnOTJeGL_vBTheGxe2LzsHucMVFVouRINio_aAdyOE6Sx4L5Zpq5RYcAwtgh8HyMXxzsO41MQWPpJwGP1X7ARZbghOM74AuKYQJkkw534Wu81uoS0HXSbPsWSr8HMTiPlymv1NBV2gjDcPzU4PWbjWBRT6daYuw42vCWeEI_wUuaLpMvWhy_9KPhoSslgBqj5zwgGkfmep9fy7N5OWE2gjWosGrgQfujAdxH5xtV_zkFnYFRoc9IRrONXDpvEq_AsQX_eNAfeUI9gV3XmdBASKGcJZotzR4IlGt3dR1CVVhGIAElqTBA7XUznZe8_GFTBKVf2qB8jAD4VaUgS4yj2LL4YKR8B4mFcd0Ofs4eEcIvweg1INjz8EqQMRU0puJKhMSHQup1BbFHsX2Hdu18hC0jVDjTT2S4CNmLhfKemJDVU44SKK9rxzMFmHDx5sPIbmCDD45qvxBddD00XRGzVdyX_Y4T2LQsxtMLAZGX2gNokUzJ71UQam0AwHZXDZiJ9JuJ6NRgmYk=s217-p-k-no)   -->\n<a href=\"https://photos.app.goo.gl/JoLSUvMhHjwjArJv6\" target=\"_blank\">--> Album Bangkok II</a>",
+      "date_published": "2019-11-17T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/thailand/bangkok-II.md"
+      },
+      "summary": "Big City Life - Part II.",
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/thailand/ko-chang/",
+      "url": "https://renatoheeb.com/blog/posts/travel/thailand/ko-chang/",
+      "title": "Ko Chang",
+      "content_text": "Relax.  \n<!-- ![Ko Chang](https://lh3.googleusercontent.com/JJlzON9wt3jV4XiUyJkX96rhLwYU3GAU9bt82VmePTsEKCZTQWGC6DSWuGl0PwKEqOduqXJHLj9MjfgKKR3dqAc5ziNzkG-kpYOT-oWe2ECpyrsZ8wl4fKRK6is5LPHG9oylB2dJ5-snJMRVGFO-z35f0JmdpBDhaHJmiwzYMLt_LJK9cAiOYJ5j82bxpr9CtqMKVGEB54gIDMH3EAN4gKglyfs8G7PNpjAO4dwMUmWoRuYJTST8L7t95_RcCzk9JM2REvpjEuDIV0x_ia-QKVtkaY-udypgStRAp52fQ4FFukfrWW4p4aG6UOsaGeQR5lycajaTaY7awJipEWzDMs0a-v1eRhk3mCOIJYeKaq2lKRAEZt_N1rv1gPVPklHRD7U5rIkTuRpX-XVuoqpi-YnPjeV5XUf7ZiMWQbU_TdUyILxrrGh17hIOqoiEV1gFi9nfaPYNGv0CPuUp3jqlwqCcs6ZAXpVBkQ3QwNeFUYoujZbt3xpFp3_MMbg4iR-jDo3mNGTkg0W1GPTpDnXenslCq2vkedyrxE0iNTdFX1VqJFTPXOvVU2j8CnUR2eS7E-EStmKWdOeqN1pAr9QuehWojfwt2CxUF1N3sI6P1RU9DjOM4HFlek5_BH80NysrlPCKjep9j66GhIDF4aGB79nceo4HLdW2oMSV4cf8iRKEC_aD8RMPIzc=s217-p-k-no)   -->\n<a href=\"https://photos.app.goo.gl/iNutWrVCMVWqFjZV9\" target=\"_blank\">--> Album Ko Chang</a>",
+      "date_published": "2019-11-11T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/thailand/ko-chang.md"
+      },
+      "summary": "Ko Chang Island, Thailand",
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/thailand/bangkok/",
+      "url": "https://renatoheeb.com/blog/posts/travel/thailand/bangkok/",
+      "title": "Bangkok",
+      "content_text": "<!-- ![Bangkok](https://lh3.googleusercontent.com/V4ObcYHn-z6jIBTi2IgCUcS8ewHEF_1r6Jndmezf-BwwrcWKgRuWdFOeUc9cNoxh-P-OFKc9dByXXcX4nUlrTenctLGWisxSxcB0hI4v1ApUU53haErR8_HGlVkBitC8qU3ObcLwRJXHdrOkCKxG_NaFRJQvcCGpKmH9ntF8XjvH1TQ_wzVGuRL2Q5iamTg_zvsEn3z7c2rcBPaPoSA470WP1OubEfV5P3fA5PLKaVPhUll53YFVR1bytwlHf8qv8Nbiv0vRVX0SQhZKlWbMCz2grZjQQgL05mmZniQ_1AheTFenet48YCLQ-Xd6GRKjLYgK-kc7EyDYb4cs533oONtWG1VL18uUjhyl0VDidPYK3Z6XragwV4PzSmJurBROactEy6HdppYqH8Wa4OKFB1MnlLdBsaPQPtHOPhnEFycOOoS-Rda9M7XWA-tDKMloCX4M7DA5FtZWSqXHYwK87R0g36u3M6yeE7B_kxV3h0KPnrI2_K7921Jit2gPTe00LzDqCdleEHO_sSutS5Vk0wTrfZ-yXxTsfBoHB-WSoezOXG9HVA2TRRYpwmJ6M6ddvTjrAbaYZkZeuiobqlmJqBhETBAuHmjnobN7cFUlCLQi47ZaVtBAxJ0Ff1mFJwuP86kY2kXUdTYS7HwGwTRWTKXwNNxJgrfi_PoMVg5smt2kBIjo99Fx_FY=s205-p-k-no)   -->\n<a href=\"https://photos.app.goo.gl/3FvEo1JA2hcsL4nKA\" target=\"_blank\">--> Album Bangkok</a>",
+      "date_published": "2019-11-10T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/thailand/bangkok.md"
+      },
+      "summary": "Big City Life.",
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/tech/git/",
+      "url": "https://renatoheeb.com/blog/posts/tech/git/",
+      "title": "Git",
+      "content_text": "## Commit\n\n### Amend\n```\ngit commit --amend\ngit commit --amend -m \"New commit message\"\n```\n\n## Resetting a fork\n\n```bash\n$ cd <your local repo>\ngit remote add upstream /url/to/original/repo.git\ngit fetch upstream\ngit checkout master\ngit reset --hard upstream/master  \ngit push origin master --force\n```\n\n## Undo a commit -no trace\n```bash\ngit reset sha1\ngit push -f <remote-name> <branch-name>\n```\n\n## Embed gist\n\nadd .pibb to a gist to get the html version: https://gist.github.com/heebinho/a1d5655901902db3c5399ecf38c9681c.pibb\n\n> \\<?# Gist a1d5655901902db3c5399ecf38c9681c /?>\n\n<?# Gist a1d5655901902db3c5399ecf38c9681c /?>\n\n## Configuring a remote for a fork\n\n```bash\n$ git remote -v\n>origin  https://github.com/heebinho/functional-csharp-code.git (fetch)\n>origin  https://github.com/heebinho/functional-csharp-code.git (push)\n$ git remote add upstream https://github.com/la-yumba/functional-csharp-code.git\n```\n\n## Syncing a fork\n\n```bash\n$ git fetch upstream\n$ git checkout master\n$ git merge upstream/master\n```\n\n## Fork mismatched to upstream master\n\n```\ngit branch ssp\ngit reset --hard HEAD~2 # Go back 2 commits\ngit checkout ssp\ngit push --set-upstream origin ssp \ngit checkout master\ngit remote add upstream https://github.com/drupalauth/simplesamlphp-module-drupalauth.git\ngit fetch upstream\ngit checkout main\n\ngit merge upstream/main\ngit branch -d master\n\n```\n\n## Merge to Rebase\n\n```\ngit reset --hard 71cb64209353c1e3ce7a4ed72c14d111707725cd\ngit branch test\ngit rebase upstream/main\ngit cherry-pick a82f65a19c8cd46b5f9df685eb0d65c99f15587e --no-commit\ngit commit -m \"x\"\ngit push --set-upstream origin ssp\n```\n\n## Branch\n\n```\ngit branch --help\ngit branch -d test #delete branch\ngit branch -m name new_name #rename branch\n\n```\n## Tags\n\n```\ngit tag --help\ngit fetch --all --tags\ngit checkout tags/v2.2.1 -b live\n\n```\n\n## Stash\n\n```\ngit stash --help\ngit stash save\ngit stash pop\n\n```\n\n## Merge\n\n```\ngit merge --help\n\n```\n\n## Clean\n```\ngit clean -n -d\ngit clean -f\n```\n[git-clean]  \n\n## Credential store\n```\ngit config --global credential.helper store\ngit pull\n git config --global credential.helper forget\n```\n\n## Git Layers\n* Persistant Map\n* Content Tracker\n* Revision Control System\n* Distribution\n\n### Git as a \"Persistant Map\"\nKey;Value\nSHA1(20Bytes);Bytes\n\n```bash\n$ echo \"Hello World\" | git hash-object --stdin\n//persist (w->write)\n$ echo \"Hello World\" | git hash-object --stdin -w\n$ ls -a\n$ cd .git/objects/f5\n//type of an object -> -t\n$ git cat-file f5b49699a4524b0a56f1b19a648725971eeb9e6b -t\n//pretty print an object -> -p\n$ git cat-file f5b49699a4524b0a56f1b19a648725971eeb9e6b -p\n$ git count-objects\n```\n\n## Git's straightforward object model\n* Blob\n* Tree\n* Commit\n* Annotated Tag\n\n```bash\n$ git tag -a V1 -m \"Version 1\"\n$ git tag\n$ git cat-file V1 -p\n```\n\n### As a revision control system\n```bash\n$ git log\n$ git branch\n$ git .git/refs/heads\n$ cat master\n-> 77bd4774aea4f36a962847e5d789a3702f6b4f8b\n$ git cat-file 77bd4774a -t\n-> commit\n$ git cat-file 77bd4774a -p\n$ git branch \n$ git branch oki\n$ cat .git/HEAD\n-> ref: refs/heads/master\n$ vim recipes/apple-pie.txt\n$ git commit -m \"apple pie Ingredients\"\n$ git checkout oki\n\n//Merge\n$ git merge oki\n-->\nOn branch master\nYou have unmerged paths.\n  (fix conflicts and run \"git commit\")\n  (use \"git merge --abort\" to abort the merge)\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n\n        both modified:   recipes/applie-pie.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n```\nSo a branch is just a reference to a commit.  \nAnd HEAD is just a reference to a branch. (a pointer to a pointer)  \nA checkout moves the HEAD and updates the working area\n\n## Links & Referenzen  \n[git-clean]  \n \n\n[git-clean]: https://stackoverflow.com/questions/61212/how-do-i-remove-local-untracked-files-from-the-current-git-working-tree",
+      "date_published": "2019-11-09T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/tech/git.md"
+      },
+      "summary": "Git cheat sheet",
+      "tags": [
+        "tech",
+        "note"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/thailand/ko-lipe/",
+      "url": "https://renatoheeb.com/blog/posts/travel/thailand/ko-lipe/",
+      "title": "Ko Lipe",
+      "content_text": "<!-- ![Ko Lipe](https://lh3.googleusercontent.com/t6CxJV315iHuqGBKyfog9wMpzlz_7iMUKk7j7X7ZYmzegSXJpsq36zUyz9mTsfneVXy3HB7mOIKRRZimNnUkCeYkXOc6ZMkrqVqUCuHyCzOAUtvkSqULW2N2QT1WLvCSb69RJvsEUdpisGevMIP2D85lcR8mrjt0-MM-yOeqrhaBmkicxqjH3Ip5yCa8Ja_u63b9fQhWVSN2MrkLAV0UHtEe2pNu3Yk4xUmO0MOGlDGxg4CN-hgCwRzs6Lbg73vluht2wu7Fg1yhKsDVoG_PeRrOaitbMg2ZuXhfAQT1IyAZau6xQKZ8szA610uJKFaQ90dBIGoVUbWXbXn76ByPiMKVCcScoFwb1ga4QznM-mrZgxraPjoEiuwCLG8hRxIEocTCIDWFbhNjhxrv4tJg_s3MAvHuMv5vND7tyK4G8xmgcmfBz1SqHpm5THY8gE5TRIf4ZSDoV-Cpv6g_ZTUEc4NSnYqOcYEOECGAXlUoqk2uhnhvgxKKoissv8yeniP5jUaRR5iTDWWqJaEjSGb7w5AqlmIjk_Sknz1jY_JyQR_T91DWGXVch8eY-CKUWk7ZNoCbdjeKlDe3-AEX7JH831Fi4sEwN6Ky3XuHoVe3kZMO2r4nNpuGiZewI7kbrMvjlY9smGmEGumxt7DS0eyXTJHCSNAGp0qZh_XlhGY7Rly9ckY1d5KLcYI=s205-p-k-no)   -->\n<a href=\"https://photos.app.goo.gl/q6zEMCYgyoL63iKV6\" target=\"_blank\">--> Album Ko Lipe</a>",
+      "date_published": "2019-11-02T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/thailand/ko-lipe.md"
+      },
+      "summary": "Ko Lipe - Thailand",
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/malaysia/langkawi/",
+      "url": "https://renatoheeb.com/blog/posts/travel/malaysia/langkawi/",
+      "title": "Langkawi",
+      "content_text": "### Highlights:\n* Beach\n* T Star Cottage\n* Gunung Raya - 1000 Stairs Memorial \n<!-- ![Langkawi](https://lh3.googleusercontent.com/ztWTJO2KDVrWbbcm7KI-loEu5cCby-Ds-eO8Cib_plnlzi62MfBW97CLpo_o6r0WN-3GWloHaOCMQ3fcllUzIYVmjr9tURjL505-Vz4mD-ga3fYvtraBcLT5uT8_17nTrCYmOGX2R-9gw6tTpV3odqtmNKNp2xMTD42_jzY6T6nHL2IPDXAmeYg5a65UzxgarD88xcqHQHLZFxe9EivVrVCVKQeuLGBebaX44YDJvf_o-fZNCpHuC7V_wxfxwAXJn95lqRAu-PrvU7E5uMEMyTEppPxLHVqvNtYzyZk3_6HQ0gsT5T1bGlhe6ENE0TQxUAWFZCH_38eOVUVHSx12Ws467Vs_JQTf-62C3R8LhmSMLxKeJA4ehZm_JFRMNa3jXlvZYWajoV7xJe27FAWSbZghxo9AJdQEGJRBzwqgMhWZ9Z5on4blljlNgmbDYhJND5xWdpfr_z_ZWge30bqglLOvqRhOnPGQuyBhW7_KuyrjNGrA7J7i_O1tZJvy0bgt4Yfh4QLwPIYf0wJxR7MMTOYBwz6cqhCqREJogwgvkyQZJafd37Ou7ugrXkANi4_AKqwHDuUYWKntCQxLdPDzTui4qefy1GBynZvxXDcZ1kwPPOZ4dmc1hfc4CYODilZLgt9aBfyOl9H34TEfeetl2IYbNKTJIbcm7bgWKaVx9xyLuGLo7JHcjZU=s205-p-k-no)   -->\n<a href=\"https://photos.app.goo.gl/7Vwkwn3h2n1Ar5aGA\" target=\"_blank\">--> Album Langkawi</a>",
+      "date_published": "2019-10-29T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/malaysia/langkawi.md"
+      },
+      "summary": "Langkawi - Malaysia",
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/malaysia/kl-penang/",
+      "url": "https://renatoheeb.com/blog/posts/travel/malaysia/kl-penang/",
+      "title": "Kuala Lumpur, Penang",
+      "content_text": "Start Kuala Lumpur - Big City Life. Weiter mit Zug und Fähre nach Penang.\n\n### Highlights:\n* Penang Nationalpark\n* Penang Hill Walk\n* Georgetown \n\n<!-- ![KL, Penang](https://lh3.googleusercontent.com/9xNJxssq0dfBuNWFrief5fIHCyeeyyZwe0pzGWIbSBSxDl8ZI14c1c9HPKE0ojDgLzypRQeW3L4mQHkymJidaNIsZ2wmuYhoKieeJz7NmLKpt7yUI5pqwVlzIOYmJwwOaRO19Wp5qH82BGiIh42adCIm5uMUSKRev1QM3jDud_cBiFISa8D9B1cYgjsceyOjXJUTykZ77dtuUzJ53ZJ3DUrbHNWXfekHwAC8Opa7NSXcDrTEqCj22w8hhxJ5OybGwn0S6XxExZT_qmDxCdlyBhPTq--57XakekGKYunp25tUaTUyMNKqxUDxx5_L8K8E3rSlxApWUxsShUJEyGtZzBgTd4OmIBhAC4sXR5r_1NnefSTk6rgii8fAapPe9y_zz0LkOb2WcERJPkQa4DT_xQNLhYnyq3wjKjEmvVp-Qj0u6BxtSWqkPCAa0dd37hBL_b7fmdEsawibUuLJuKKCN7hj7cPE9tNHwmkU0agC0jqro6U4JWSq60qjR2YpeDgTa486o8pYdzIj4z5iKRjymXz5Z0Gic9yp9fhMfzLeZjcAk3T9O-mpOajseMjrBgDZ6GNRWfXWRx7oVdtXFabnexvTp2CJnK9MimfUlkwJuZHTuir0tT_HRVQNWMxz59fSEyqUQkJHjfdllXbm19gib_caTvlgIrjNUK4FFCNig5sgGi22TkukgEE=s205-p-k-no)   -->\n<a href=\"https://photos.app.goo.gl/RVVQgQ9zdwGPEPHPA\" target=\"_blank\">--> Album KL, Penang</a>",
+      "date_published": "2019-10-22T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/malaysia/kl-penang.md"
+      },
+      "summary": "KL, Penang",
+      "tags": [
+        "travel"
+      ]
+    },
+    {
+      "id": "https://renatoheeb.com/blog/posts/travel/america/",
+      "url": "https://renatoheeb.com/blog/posts/travel/america/",
+      "title": "North America",
+      "content_text": "Töff-Tour durch Canada und die USA 2014\n\n<img src=\"https://i.ibb.co/cQJ1cdt/redwood-tree-bike.jpg\" style=\"max-width: 50%\" alt=\"redwood-tree-bike\" border=\"0\">\n\n## Alben\n\n* [Canada First Impressions](https://photos.app.goo.gl/ZW4RLpgAqQ7A8bXN7)\n* [Go west...](https://photos.app.goo.gl/DLS6jJE7cLgAQqvM6)\n* [East-west recap]()\n* [Northern BC, Alaska, Vancouver Island]()\n* [Okanagan, Vancouver, US-West-Coast]()\n* [Off to Florida]()",
+      "date_published": "2014-04-04T00:00:00Z",
+      "_agent": {
+        "markdown_url": "https://renatoheeb.com/blog/posts/travel/america.md"
+      },
+      "summary": "Canada/USA Trip",
+      "tags": [
+        "travel",
+        "classics"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# Content Signals (https://contentsignals.org/)
+# Search indexing and real-time AI grounding/user-triggered agents are permitted.
+# Automated AI model training is disallowed.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /cv/
+
+# Explicitly allow search and user-triggered AI agents
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /cv/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /cv/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /cv/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /cv/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /cv/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /cv/
+
+# Disallow AI model-training crawlers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+Sitemap: https://renatoheeb.com/sitemap.xml

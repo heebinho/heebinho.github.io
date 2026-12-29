@@ -1,0 +1,60 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://renatoheeb.com/feed.json",
+      "service-desc": [
+        {
+          "href": "https://jsonfeed.org/version/1.1",
+          "type": "text/html",
+          "title": "JSON Feed 1.1 Specification"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://renatoheeb.com/llms.txt",
+          "type": "text/plain",
+          "title": "LLMs.txt Site Guide"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://renatoheeb.com/sitemap.xml",
+          "type": "application/xml",
+          "title": "XML Sitemap"
+        }
+      ]
+    },
+    {
+      "anchor": "https://renatoheeb.com/feed.xml",
+      "service-desc": [
+        {
+          "href": "https://www.rfc-editor.org/rfc/rfc4287",
+          "type": "text/html",
+          "title": "Atom Syndication Format (RFC 4287)"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://renatoheeb.com/llms.txt",
+          "type": "text/plain",
+          "title": "LLMs.txt Site Guide"
+        }
+      ]
+    },
+    {
+      "anchor": "https://renatoheeb.com/llms.txt",
+      "describedby": [
+        {
+          "href": "https://renatoheeb.com/llms-full.txt",
+          "type": "text/plain",
+          "title": "Full Markdown Content Bundle"
+        },
+        {
+          "href": "https://renatoheeb.com/.well-known/agent-skills/index.json",
+          "type": "application/json",
+          "title": "Agent Skills Index"
+        }
+      ]
+    }
+  ]
+}

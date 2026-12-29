@@ -1,33 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rss</title>
+    <meta name="color-scheme" content="dark light"><title>Rss | renatoheeb.com</title>
+    <meta name="description" content="All posts tagged “rss”">
+    <link rel="canonical" href="https://renatoheeb.com/tags/rss/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Rss | renatoheeb.com">
+    <meta property="og:description" content="All posts tagged “rss”">
+    <meta property="og:url" content="https://renatoheeb.com/tags/rss/">
+    <meta property="og:site_name" content="renatoheeb.com">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="/assets/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="/assets/favicon/site.webmanifest">
     <link rel="stylesheet" type="text/css" href="/assets/main.css">
-    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Feed">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="renatoheeb.com Atom Feed">
+    <link rel="alternate" type="application/feed+json" href="/feed.json" title="renatoheeb.com JSON Feed">
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="LLMs.txt">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/fontawesome.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/brands.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/solid.min.css">
     
-    <link rel="stylesheet" type="text/css" href="/assets/highlight/styles/ascetic.css">
+    <link rel="stylesheet" type="text/css" id="hljs-theme" href="/assets/highlight/styles/tokyo-night-dark.min.css">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            var hljsLink = document.getElementById('hljs-theme');
+            if (hljsLink) hljsLink.href = '/assets/highlight/styles/ascetic.css';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script src="/assets/highlight/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://renatoheeb.com/#person",
+      "name": "Renato Heeb",
+      "url": "https://renatoheeb.com/about/",
+      "jobTitle": "Software Entwickler & Wirtschaftsinformatiker",
+      "sameAs": [
+        "https://mstdn.social/@heebelcraft",
+        "https://github.com/heebinho",
+        "https://bookwyrm.social/user/heebinho",
+        "https://www.strava.com/athletes/heebinho"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://renatoheeb.com/#website",
+      "url": "https://renatoheeb.com/",
+      "name": "renatoheeb.com",
+      "description": "From time to time I'll share some impressions and other unpredictable gems 💎",
+      "author": {
+        "@id": "https://renatoheeb.com/#person"
+      }
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     
           <header class="header">
         <div class="header__content">
-          <h1 class="site-title-lowercase">
-            <a href="/">
-              renatoheeb.com
-            </a>
-          </h1>
+          
+            <p class="site-title-lowercase">
+              <a href="/">renatoheeb.com</a>
+            </p>
+          
 
           
             <nav class="nav">
@@ -66,6 +117,11 @@
                     <a href="/about/">About</a>
                   </li>
                 
+                <li class="nav-item">
+                  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                  </button>
+                </li>
               </ul>
             </nav>
 
@@ -80,7 +136,7 @@
 <ul class="post-list">
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2023-11-02">
             2 November 2023
@@ -98,16 +154,13 @@
         <a href="/blog/posts/travel/japan/">Japan</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Ein paar Dinge über Japan:</p>
-<ul>
-<li>Shinkansen fahren beängstigend schnell.</li>
-<li>Japan ist während meines Besuchs <a...< p="">
+      <p class="post-list__excerpt">Ein paar Dinge über Japan: Shinkansen fahren beängstigend schnell. Japan ist während meines Besuchs gewachsen. Viele Dinge bezahlt man Cash und meist an Automaten. Apropos Automaten, die stehen in...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/travel/japan/">read article</a>
-    </a...<></li>
+      <a class="post-list__read-more" href="/blog/posts/travel/japan/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-01-25">
             25 January 2024
@@ -124,15 +177,13 @@
         <a href="/blog/posts/tech/fedora39/">Fedora 39</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h1 id="intro" tabindex="-1"></h1>
-<p>Article@Fedora Mag: <a href="https://fedoramagazine.org/wsl-fedora-33/">Fedora Magazine</a><br>
-A collection of utilities for WSL: <a...< p="">
+      <p class="post-list__excerpt">Article@Fedora Mag: Fedora Magazine A collection of utilities for WSL: https://github.com/wslutilities/wslu Copr: wslutilities/wslu Brew: Brew Get Fedora Fedora 39 Run Fedora Extract Imports the...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/fedora39/">read article</a>
-    </a...<></p></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/fedora39/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-02-10">
             10 February 2024
@@ -150,19 +201,13 @@ A collection of utilities for WSL: <a...< p="">
         <a href="/blog/posts/tech/php-fedora-wsl/">PHP on Fedora</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="php-installation" tabindex="-1">PHP Installation</h2>
-<pre><code>$ sudo dnf install php-cli  
-$ sudo dnf install phpunit composer  
-$ php -i
-$ php --help
-</code></pre>
-<h2...< p="">
+      <p class="post-list__excerpt">PHP Installation $ sudo dnf install php-cli $ sudo dnf install phpunit composer $ php -i $ php --help xDebug Installation $ sudo dnf install php-xdebug vscode Connect to WSL using Distro... (see...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/php-fedora-wsl/">read article</a>
-    </h2...<></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/php-fedora-wsl/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-02-11">
             11 February 2024
@@ -179,14 +224,13 @@ $ php --help
         <a href="/blog/posts/tech/x1x3/">ThinkPad X1 Extreme Gen 3</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Mein ThinkPad X1 Extreme Gen 3 zeigte in der letzten Zeit Überhitzungserscheinungen.
-Auseinandergebaut, Lüfter gereinigt, neue Wärmeleitpaste aufgetragen und ein Hama Notebook Cooler...</p>
+      <p class="post-list__excerpt">Mein ThinkPad X1 Extreme Gen 3 zeigte in der letzten Zeit Überhitzungserscheinungen. Auseinandergebaut, Lüfter gereinigt, neue Wärmeleitpaste aufgetragen und ein Hama Notebook Cooler unterlegt. Bei...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/x1x3/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/tech/x1x3/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-02-12">
             12 February 2024
@@ -204,15 +248,13 @@ Auseinandergebaut, Lüfter gereinigt, neue Wärmeleitpaste aufgetragen und ein H
         <a href="/blog/posts/tech/quoted-printable/">Thunderbird Source View</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="intro" tabindex="-1"></h2>
-<p>Vor nicht allzu langer Zeit bin ich zurück zu Thunderbird gewechselt. Eine Funktion die ich gelegentlich brauche,
-ist das Anzeigen der Source des Mails....</p>
+      <p class="post-list__excerpt">Vor nicht allzu langer Zeit bin ich zurück zu Thunderbird gewechselt. Eine Funktion die ich gelegentlich brauche, ist das Anzeigen der Source des Mails. (Ctrl+U). Was Thunderbird hier leider noch...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/quoted-printable/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/tech/quoted-printable/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-08-11">
             11 August 2024
@@ -229,15 +271,13 @@ ist das Anzeigen der Source des Mails....</p>
         <a href="/blog/posts/tech/pc-build-apu/">Office PC Build</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Im Auftrag durfte ich seit langem wieder mal einen PC zusammenbauen. Die folgenden Komponenten wurden in das stylische Fractal North Gehäuse gepackt:</p>
-<ul>
-<li>Ryzen 8600G (AM5, 4.30 GHz, 6...<p></p>
+      <p class="post-list__excerpt">Im Auftrag durfte ich seit langem wieder mal einen PC zusammenbauen. Die folgenden Komponenten wurden in das stylische Fractal North Gehäuse gepackt: Ryzen 8600G (AM5, 4.30 GHz, 6 -Core) ROG Strix...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/pc-build-apu/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/tech/pc-build-apu/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-08-15">
             15 August 2024
@@ -254,15 +294,13 @@ ist das Anzeigen der Source des Mails....</p>
         <a href="/blog/posts/tech/chrome-dark-mode/">Chrome dark mode</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="dark-mode" tabindex="-1">Dark mode</h2>
-<p>Chrome Experiments, access via chrome://flags</p>
-<picture><source type="image/webp" srcset="/tags/rss/sMXbXI7RMh-744.webp 744w"><img src="/tags/rss/sMXbXI7RMh-744.jpeg" alt="chrome-flags-dark-mode" ...<="" p="" width="744" height="385"></picture>
+      <p class="post-list__excerpt">Dark mode Chrome Experiments, access via chrome://flags Links &amp; Referenzen Chrome flags</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/chrome-dark-mode/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/tech/chrome-dark-mode/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-08-18">
             18 August 2024
@@ -279,13 +317,13 @@ ist das Anzeigen der Source des Mails....</p>
         <a href="/blog/posts/social/bookwyrm/">Bookwyrm</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Bücher können inspirieren und neue Ideen entfalten. Ich zähle mich nicht zu den grossen Lesern, dennoch möchte ich meine Bücherlisten online pflegen und Leseempfehlungen sammeln. Bis anhin tat ich...</p>
+      <p class="post-list__excerpt">Bücher können inspirieren und neue Ideen entfalten. Ich zähle mich nicht zu den grossen Lesern, dennoch möchte ich meine Bücherlisten online pflegen und Leseempfehlungen sammeln. Bis anhin tat ich das...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/social/bookwyrm/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/social/bookwyrm/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-10-13">
             13 October 2024
@@ -303,16 +341,13 @@ ist das Anzeigen der Source des Mails....</p>
         <a href="/blog/posts/tech/fedora/">Fedora</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="get-fedora" tabindex="-1">Get Fedora</h2>
-<p><a href="https://fedoraproject.org/en/workstation/download">download</a></p>
-<ul>
-<li>Use Fedora Media Writer, to write an iso to a...<p></p>
+      <p class="post-list__excerpt">Get Fedora download Use Fedora Media Writer, to write an iso to a usb-stick Boot Live System, Install Keygen ssh-keygen -t rsa -b 4096 Problem: System suspends after 15 minutes Allthough connected via...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/fedora/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/tech/fedora/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-10-18">
             18 October 2024
@@ -330,17 +365,13 @@ ist das Anzeigen der Source des Mails....</p>
         <a href="/blog/posts/tech/chromebook/">Chromebook</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="system" tabindex="-1">System</h2>
-<h2 id="delete-key" tabindex="-1">Delete key</h2>
-<p>Launcher + Backspace</p>
-<pre><code>
-sudo apt-get install gnome-software...<p></p>
+      <p class="post-list__excerpt">System Delete key Launcher + Backspace sudo apt-get install gnome-software gnome-packagekit Links &amp; Referenzen linux suspend-fix</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/chromebook/">read article</a>
-    </code></pre></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/chromebook/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-10-31">
             31 October 2024
@@ -358,16 +389,13 @@ sudo apt-get install gnome-software...<p></p>
         <a href="/blog/posts/travel/india/">India</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Während zwei Wochen viel neues gesehen und gelernt.
-Gut gegessen und den Verkehr (üb)erlebt.
-Unzählige Scammer abgewehrt und dabei (meist) freundlich geblieben.
-Nun aber happy weiterzuziehen - next...</p>
+      <p class="post-list__excerpt">Während zwei Wochen viel neues gesehen und gelernt. Gut gegessen und den Verkehr (üb)erlebt. Unzählige Scammer abgewehrt und dabei (meist) freundlich geblieben. Nun aber happy weiterzuziehen - next...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/travel/india/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/travel/india/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2024-11-16">
             16 November 2024
@@ -385,16 +413,13 @@ Nun aber happy weiterzuziehen - next...</p>
         <a href="/blog/posts/travel/philippines/">Philippines</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Nach Indien bieten die Philippinen einen relaxteren Vibe.
-Mit dem Roller lassen sich die Inseln einfach erkunden.
-Traumstrände und gutes Essen?</p>
-<h2 id="siquijor-island" tabindex="-1">Siquijor...<p></p>
+      <p class="post-list__excerpt">Nach Indien bieten die Philippinen einen relaxteren Vibe. Mit dem Roller lassen sich die Inseln einfach erkunden. Traumstrände und gutes Essen? Siquijor Island Lost paradise Bantayan Island Hidden gem...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/travel/philippines/">read article</a>
-    </h2></li>
+      <a class="post-list__read-more" href="/blog/posts/travel/philippines/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2025-08-04">
             4 August 2025
@@ -412,15 +437,13 @@ Traumstrände und gutes Essen?</p>
         <a href="/blog/posts/travel/greek/greek-history/">Greek history</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Eine Woche Griechenland; die Vorbereitung und Auseinandersetzung mit der griechischen Geschichte darf nicht fehlen.</p>
-<h2 id="zeitgeschichte" tabindex="-1">Zeitgeschichte</h2>
-<iframe...< p="">
+      <p class="post-list__excerpt">Eine Woche Griechenland; die Vorbereitung und Auseinandersetzung mit der griechischen Geschichte darf nicht fehlen. Zeitgeschichte Antike Delphi Sparta Troja Maps Athens Sightseeing Sunset at Mount...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/travel/greek/greek-history/">read article</a>
-    </iframe...<></li>
+      <a class="post-list__read-more" href="/blog/posts/travel/greek/greek-history/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2025-09-11">
             11 September 2025
@@ -438,15 +461,13 @@ Traumstrände und gutes Essen?</p>
         <a href="/blog/posts/travel/greek/greece/">Greece 2025</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Eine Woche Erholung in Griechenland - ein paar Eindrücke aus</p>
-<h2 id="aegina-%26-athens" tabindex="-1">Aegina &amp; Athens</h2>
-<p><a href="https://photos.app.goo.gl/kZhfZtE9mYH15f1XA"><img...< p="">
+      <p class="post-list__excerpt">Eine Woche Erholung in Griechenland - ein paar Eindrücke aus Aegina &amp; Athens</p>
 
-      <a class="post-list__read-more" href="/blog/posts/travel/greek/greece/">read article</a>
-    </img...<></a></p></li>
+      <a class="post-list__read-more" href="/blog/posts/travel/greek/greece/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2025-12-05">
             5 December 2025
@@ -464,14 +485,13 @@ Traumstrände und gutes Essen?</p>
         <a href="/blog/posts/tech/drupal_default_content/">Drupal module default_content</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Content von einem Backup in ein Live-System zu übertragen sollte mit Drupal einfach sein. In der Praxis aber doch ein Aufwand der nicht zu unterschätzen ist.</p>
-<h2...< p="">
+      <p class="post-list__excerpt">Content von einem Backup in ein Live-System zu übertragen sollte mit Drupal einfach sein. In der Praxis aber doch ein Aufwand der nicht zu unterschätzen ist. Backup &amp; Local dev environment Zuerst...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/tech/drupal_default_content/">read article</a>
-    </h2...<></li>
+      <a class="post-list__read-more" href="/blog/posts/tech/drupal_default_content/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2026-02-23">
             23 February 2026
@@ -489,20 +509,13 @@ Traumstrände und gutes Essen?</p>
         <a href="/blog/posts/travel/thailand/ko-phangan/">Ko Samui &amp; Ko Phangan 2026</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Ein paar Eindrücke aus Ko Samui und Ko Phangan.<br>
-Immer noch schön.<br>
-Immer noch herzlich.<br>
-Busy.
-Busy.
-Busy.</p>
-<a href="https://photos.app.goo.gl/dVapxLs7GZS5UDdr8" target="_blank">
-<img...< p="">
+      <p class="post-list__excerpt">Ein paar Eindrücke aus Ko Samui und Ko Phangan. Immer noch schön. Immer noch herzlich. Busy. Busy. Busy. Album Thailand 2026</p>
 
-      <a class="post-list__read-more" href="/blog/posts/travel/thailand/ko-phangan/">read article</a>
-    </img...<></a></li>
+      <a class="post-list__read-more" href="/blog/posts/travel/thailand/ko-phangan/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2026-06-16">
             16 June 2026
@@ -520,15 +533,13 @@ Busy.</p>
         <a href="/blog/posts/travel/america/fwc-2026/">Football WC 2026</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Ein Roadtrip von San Francisco nach Vancouver, zwei Spiele der Nati und viele Erlebnisse auf dem Weg.
-Die Redwoods bestaunen in den Redwood National and State Parks.
-Die Dünen von Oregon mit Quads...</p>
+      <p class="post-list__excerpt">Ein Roadtrip von San Francisco nach Vancouver, zwei Spiele der Nati und viele Erlebnisse auf dem Weg. Die Redwoods bestaunen in den Redwood National and State Parks. Die Dünen von Oregon mit Quads...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/travel/america/fwc-2026/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/travel/america/fwc-2026/">Read article →</a>
     </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2026-08-14">
             14 August 2026
@@ -545,15 +556,13 @@ Die Dünen von Oregon mit Quads...</p>
         <a href="/blog/posts/diy/rancilio/">Rancilio Silvia Rebuild</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Vor Kurzem konnte ich eine gebrauchte Rancilio Silvia auf Tutti für 250 Franken kaufen.
-Der Haken daran: eine schlecht gewartete Maschine mit viel Rost und Kalk.
-Allerdings die ideale Ausgangsbasis...</p>
+      <p class="post-list__excerpt">Vor Kurzem konnte ich eine gebrauchte Rancilio Silvia auf Tutti für 250 Franken kaufen. Der Haken daran: eine schlecht gewartete Maschine mit viel Rost und Kalk. Allerdings die ideale Ausgangsbasis...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/diy/rancilio/">read article</a>
+      <a class="post-list__read-more" href="/blog/posts/diy/rancilio/">Read article →</a>
     </li>
   
 </ul>
-      </li></ul></li></ul></li></ul></main>
+      </main>
           <footer class="footer">
         <div class="footer__content">
 

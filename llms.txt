@@ -1,0 +1,107 @@
+# renatoheeb.com
+
+> Personal website and blog of Renato Heeb — notes on technology, travel, outdoor bike & hike trips, and DIY projects.
+
+- Author: Renato Heeb (Software Entwickler & Wirtschaftsinformatiker)
+- Location: Zürich | Chur
+- Languages: Posts are written in German (de) and English (en)
+- Content policy: `search=yes, ai-input=yes, ai-train=no` (see [robots.txt](https://renatoheeb.com/robots.txt))
+- Social profiles:
+  - [Mastodon](https://mstdn.social/@heebelcraft)
+  - [Github](https://github.com/heebinho)
+  - [Bookwyrm](https://bookwyrm.social/user/heebinho)
+  - [Strava](https://www.strava.com/athletes/heebinho)
+- OpenPGP: [Web Key Directory setup](https://renatoheeb.com/blog/posts/tech/e2e-encryption.md)
+
+## Core Pages
+
+- [Home](https://renatoheeb.com/index.md): Spotlight posts and site overview ([HTML](https://renatoheeb.com/))
+- [About](https://renatoheeb.com/about.md): Author profile, social links, and OpenPGP discovery ([HTML](https://renatoheeb.com/about/))
+- [Tech Blog](https://renatoheeb.com/blog/posts/tech.md): Tech notes, cheatsheets, and software engineering posts ([HTML](https://renatoheeb.com/blog/posts/tech/))
+- [Travel Blog](https://renatoheeb.com/blog/posts/travel.md): Travel stories and photo journals from around the world ([HTML](https://renatoheeb.com/blog/posts/travel/))
+
+## Machine-Readable Endpoints
+
+- [llms-full.txt](https://renatoheeb.com/llms-full.txt): Single-file Markdown bundle of all published posts (inline base64 images stripped)
+- [JSON Feed](https://renatoheeb.com/feed.json): JSON Feed 1.1 containing all published posts with cleaned Markdown text
+- [Atom Feed](https://renatoheeb.com/feed.xml): Atom feed of selected RSS-tagged posts
+- [Sitemap](https://renatoheeb.com/sitemap.xml): XML sitemap of all public pages, posts, and tags
+- [API Catalog](https://renatoheeb.com/.well-known/api-catalog): RFC 9727 Linkset catalog of feeds and discovery resources
+- [Agent Skills Index](https://renatoheeb.com/.well-known/agent-skills/index.json): Agent Skills discovery index with SHA-256 verification digest
+
+## Spotlight
+- [Rancilio Silvia Rebuild](https://renatoheeb.com/blog/posts/diy/rancilio.md) (2026-08-14): Rancilio Silvia rebuild mit Gaggimate pro mod
+- [Football WC 2026](https://renatoheeb.com/blog/posts/travel/america/fwc-2026.md) (2026-06-16): Football WC 2026 USA & Canada
+- [Ko Samui & Ko Phangan 2026](https://renatoheeb.com/blog/posts/travel/thailand/ko-phangan.md) (2026-02-23): Via Samui to Ko Phangan and Back
+- [Greece 2025](https://renatoheeb.com/blog/posts/travel/greek/greece.md) (2025-09-11): Greece 2025
+- [Greek history](https://renatoheeb.com/blog/posts/travel/greek/greek-history.md) (2025-08-04): Greek history podcast's
+- [Philippines](https://renatoheeb.com/blog/posts/travel/philippines.md) (2024-11-16): Oy
+- [India](https://renatoheeb.com/blog/posts/travel/india.md) (2024-10-31): Namaste
+- [Bookwyrm](https://renatoheeb.com/blog/posts/social/bookwyrm.md) (2024-08-18): Bye bye Goodreads, welcome Bookwyrm
+- [Office PC Build](https://renatoheeb.com/blog/posts/tech/pc-build-apu.md) (2024-08-11): APU Build
+- [ThinkPad X1 Extreme Gen 3](https://renatoheeb.com/blog/posts/tech/x1x3.md) (2024-02-11): Overheating
+- [Mail e2e Encryption](https://renatoheeb.com/blog/posts/tech/e2e-encryption.md) (2024-01-21): Web Key Directory rocks.
+- [Japan](https://renatoheeb.com/blog/posts/travel/japan.md) (2023-11-02): Welcome to Japan
+
+## Tech Blog
+- [Drupal module default_content](https://renatoheeb.com/blog/posts/tech/drupal_default_content.md) (2025-12-05): Drupal notes
+- [Chromebook](https://renatoheeb.com/blog/posts/tech/chromebook.md) (2024-10-18): Lenovo Ideapad slime 3
+- [Fedora](https://renatoheeb.com/blog/posts/tech/fedora.md) (2024-10-13): Fedora notes
+- [npm](https://renatoheeb.com/blog/posts/tech/npm.md) (2024-08-25): node package manager
+- [Chrome dark mode](https://renatoheeb.com/blog/posts/tech/chrome-dark-mode.md) (2024-08-15): Dark mode settings
+- [Office PC Build](https://renatoheeb.com/blog/posts/tech/pc-build-apu.md) (2024-08-11): APU Build
+- [nvm](https://renatoheeb.com/blog/posts/tech/nvm.md) (2024-04-22): node version manager
+- [Mautic](https://renatoheeb.com/blog/posts/tech/mautic.md) (2024-04-19): Notes
+- [Pi-hole](https://renatoheeb.com/blog/posts/tech/pihole.md) (2024-03-10): Ad Blocking
+- [Homebrew 🍺](https://renatoheeb.com/blog/posts/tech/brew.md) (2024-03-04): Package Manager for Linux
+- [PHPBrew](https://renatoheeb.com/blog/posts/tech/phpbrew.md) (2024-02-28): Multiple concurrent PHP versions
+- [Composer 🎺](https://renatoheeb.com/blog/posts/tech/composer.md) (2024-02-26): PHP Package Manager
+- [PHPUnit 🟢🔴](https://renatoheeb.com/blog/posts/tech/phpunit.md) (2024-02-26): Unit testing in PHP
+- [WSL](https://renatoheeb.com/blog/posts/tech/wsl.md) (2024-02-26): Windows Subsystem for Linux
+- [Thunderbird Source View](https://renatoheeb.com/blog/posts/tech/quoted-printable.md) (2024-02-12): Decode quoted-printable
+- [GNU / Linux / Unix](https://renatoheeb.com/blog/posts/tech/unix.md) (2024-02-12): Cheat sheet
+- [ThinkPad X1 Extreme Gen 3](https://renatoheeb.com/blog/posts/tech/x1x3.md) (2024-02-11): Overheating
+- [PHP on Fedora](https://renatoheeb.com/blog/posts/tech/php-fedora-wsl.md) (2024-02-10): xDebug setup
+- [Fedora 39](https://renatoheeb.com/blog/posts/tech/fedora39.md) (2024-01-25): Fedora 39 on Windows with WSL
+- [Mail e2e Encryption](https://renatoheeb.com/blog/posts/tech/e2e-encryption.md) (2024-01-21): Web Key Directory rocks.
+- [Maria DB](https://renatoheeb.com/blog/posts/tech/maria.md) (2023-06-10): Just some notes ...
+- [Fedora 38](https://renatoheeb.com/blog/posts/tech/fedora38.md) (2023-05-14): Fedora 38 on Windows with WSL and vscode
+- [Powershell](https://renatoheeb.com/blog/posts/tech/powershell.md) (2023-04-15): Notes
+- [Go for 11ty](https://renatoheeb.com/blog/posts/tech/11ty.md) (2022-12-12): Switching from wyam to 11ty
+- [Drush](https://renatoheeb.com/blog/posts/tech/drush.md) (2022-12-12): Drupal shell
+- [Fedora 37](https://renatoheeb.com/blog/posts/tech/fedora37.md) (2022-12-12): Fedora 37 on Windows with WSL and vscode
+- [A functional approach to the using statement in C#](https://renatoheeb.com/blog/posts/tech/cs-using.md) (2020-07-15): Using HOF's to encapsulate setup and teardown
+- [Termux, a cli at your fingertips](https://renatoheeb.com/blog/posts/tech/termux.md) (2020-06-19): Creating a blog post from your android mobile
+- [Duplo](https://renatoheeb.com/blog/posts/tech/duplo.md) (2020-04-26): Eliminate duplicates in your google drive
+- [Blazor hosted on github-pages](https://renatoheeb.com/blog/posts/tech/blazor-on-github.md) (2020-04-21): Blazor Webassembly
+- [Git](https://renatoheeb.com/blog/posts/tech/git.md) (2019-11-09): Git cheat sheet
+
+## Travel Blog
+- [Football WC 2026](https://renatoheeb.com/blog/posts/travel/america/fwc-2026.md) (2026-06-16): Football WC 2026 USA & Canada
+- [Ko Samui & Ko Phangan 2026](https://renatoheeb.com/blog/posts/travel/thailand/ko-phangan.md) (2026-02-23): Via Samui to Ko Phangan and Back
+- [Greece 2025](https://renatoheeb.com/blog/posts/travel/greek/greece.md) (2025-09-11): Greece 2025
+- [Greek history](https://renatoheeb.com/blog/posts/travel/greek/greek-history.md) (2025-08-04): Greek history podcast's
+- [Philippines](https://renatoheeb.com/blog/posts/travel/philippines.md) (2024-11-16): Oy
+- [India](https://renatoheeb.com/blog/posts/travel/india.md) (2024-10-31): Namaste
+- [Japan](https://renatoheeb.com/blog/posts/travel/japan.md) (2023-11-02): Welcome to Japan
+- [New Zealand](https://renatoheeb.com/blog/posts/travel/new-zealand.md) (2020-04-04): Töff-Tour durch Neuseeland
+- [Australia](https://renatoheeb.com/blog/posts/travel/australia.md) (2020-01-03): Mit dem Auto durch Australien
+- [Vietnam](https://renatoheeb.com/blog/posts/travel/vietnam.md) (2019-12-15): Phu Quoc, Can Tho, Saigon, Nha Trang, Da Nang, Hanoi
+- [Cambodia](https://renatoheeb.com/blog/posts/travel/cambodia.md) (2019-11-21): Angkor Wat, Siem Reap, Phnom Penh, Kep
+- [Bangkok II](https://renatoheeb.com/blog/posts/travel/thailand/bangkok-II.md) (2019-11-17): Big City Life - Part II.
+- [Ko Chang](https://renatoheeb.com/blog/posts/travel/thailand/ko-chang.md) (2019-11-11): Ko Chang Island, Thailand
+- [Bangkok](https://renatoheeb.com/blog/posts/travel/thailand/bangkok.md) (2019-11-10): Big City Life.
+- [Ko Lipe](https://renatoheeb.com/blog/posts/travel/thailand/ko-lipe.md) (2019-11-02): Ko Lipe - Thailand
+- [Langkawi](https://renatoheeb.com/blog/posts/travel/malaysia/langkawi.md) (2019-10-29): Langkawi - Malaysia
+- [Kuala Lumpur, Penang](https://renatoheeb.com/blog/posts/travel/malaysia/kl-penang.md) (2019-10-22): KL, Penang
+- [North America](https://renatoheeb.com/blog/posts/travel/america.md) (2014-04-04): Canada/USA Trip
+
+## Other Posts
+- [Rancilio Silvia Rebuild](https://renatoheeb.com/blog/posts/diy/rancilio.md) (2026-08-14): Rancilio Silvia rebuild mit Gaggimate pro mod
+- [Bookwyrm](https://renatoheeb.com/blog/posts/social/bookwyrm.md) (2024-08-18): Bye bye Goodreads, welcome Bookwyrm
+- [Samba](https://renatoheeb.com/blog/posts/tech/samba.md) (2023-05-17): Samba notes
+- [Pizol](https://renatoheeb.com/blog/posts/outdoor/pizol.md) (2020-07-24): Chur - Pizol Bike & Hike
+- [Falknis](https://renatoheeb.com/blog/posts/outdoor/falknis.md) (2020-06-21): Chur - Falknis Bike & Hike
+- [Gletschermühlen](https://renatoheeb.com/blog/posts/outdoor/alp-mora.md) (2020-06-14): Bike & Hike Gletschermühlen
+- [Calanda](https://renatoheeb.com/blog/posts/outdoor/calanda.md) (2020-06-10): Calanda
+- [Montalin](https://renatoheeb.com/blog/posts/outdoor/montalin.md) (2020-04-24): Fürhörnli, Montalin

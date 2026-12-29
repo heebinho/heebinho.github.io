@@ -1,33 +1,104 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Git</title>
+    <meta name="color-scheme" content="dark light"><title>Git | renatoheeb.com</title>
+    <meta name="description" content="Git cheat sheet">
+    <link rel="canonical" href="https://renatoheeb.com/blog/posts/tech/git/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Git | renatoheeb.com">
+    <meta property="og:description" content="Git cheat sheet">
+    <meta property="og:url" content="https://renatoheeb.com/blog/posts/tech/git/">
+    <meta property="og:site_name" content="renatoheeb.com">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="/assets/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="/assets/favicon/site.webmanifest">
     <link rel="stylesheet" type="text/css" href="/assets/main.css">
-    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Feed">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="renatoheeb.com Atom Feed">
+    <link rel="alternate" type="application/feed+json" href="/feed.json" title="renatoheeb.com JSON Feed">
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="LLMs.txt">
+    <link rel="alternate" type="text/markdown" href="https://renatoheeb.com/blog/posts/tech/git.md" title="Markdown version">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/fontawesome.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/brands.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/solid.min.css">
     
-    <link rel="stylesheet" type="text/css" href="/assets/highlight/styles/ascetic.css">
+    <link rel="stylesheet" type="text/css" id="hljs-theme" href="/assets/highlight/styles/tokyo-night-dark.min.css">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            var hljsLink = document.getElementById('hljs-theme');
+            if (hljsLink) hljsLink.href = '/assets/highlight/styles/ascetic.css';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script src="/assets/highlight/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://renatoheeb.com/#person",
+      "name": "Renato Heeb",
+      "url": "https://renatoheeb.com/about/",
+      "jobTitle": "Software Entwickler & Wirtschaftsinformatiker",
+      "sameAs": [
+        "https://mstdn.social/@heebelcraft",
+        "https://github.com/heebinho",
+        "https://bookwyrm.social/user/heebinho",
+        "https://www.strava.com/athletes/heebinho"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://renatoheeb.com/#website",
+      "url": "https://renatoheeb.com/",
+      "name": "renatoheeb.com",
+      "description": "From time to time I'll share some impressions and other unpredictable gems 💎",
+      "author": {
+        "@id": "https://renatoheeb.com/#person"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://renatoheeb.com/blog/posts/tech/git/#article",
+      "headline": "Git",
+      "description": "Git cheat sheet",
+      "datePublished": "2019-11-09",
+      "url": "https://renatoheeb.com/blog/posts/tech/git/",
+      "mainEntityOfPage": "https://renatoheeb.com/blog/posts/tech/git/",
+      "author": {
+        "@id": "https://renatoheeb.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://renatoheeb.com/#website"
+      },
+      "keywords": [
+        "tech",
+        "note"
+      ]
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     
           <header class="header">
         <div class="header__content">
-          <h1 class="site-title-lowercase">
-            <a href="/">
-              renatoheeb.com
-            </a>
-          </h1>
+          
+            <p class="site-title-lowercase">
+              <a href="/">renatoheeb.com</a>
+            </p>
+          
 
           
             <nav class="nav">
@@ -66,6 +137,11 @@
                     <a href="/about/">About</a>
                   </li>
                 
+                <li class="nav-item">
+                  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                  </button>
+                </li>
               </ul>
             </nav>
 
@@ -75,10 +151,10 @@
       </header>
       <main class="main">
         
-<time class="font-bold ">9 November 2019</time>
-<article class="prose lg:prose-xl my-10">
+<time class="font-bold " datetime="2019-11-09">9 November 2019</time>
+<article class="prose dark:prose-invert lg:prose-xl my-10">
     <h1>Git</h1>
-    <aside class="prose lg:prose-xl my-5"><nav class="toc">
+    <aside class="prose dark:prose-invert lg:prose-xl my-5"><nav class="toc">
         <ol><li><a href="#commit">Commit</a><ol><li><a href="#amend">Amend</a></li></ol></li><li><a href="#resetting-a-fork">Resetting a fork</a></li><li><a href="#undo-a-commit--no-trace">Undo a commit -no trace</a></li><li><a href="#embed-gist">Embed gist</a></li><li><a href="#configuring-a-remote-for-a-fork">Configuring a remote for a fork</a></li><li><a href="#syncing-a-fork">Syncing a fork</a></li><li><a href="#fork-mismatched-to-upstream-master">Fork mismatched to upstream master</a></li><li><a href="#merge-to-rebase">Merge to Rebase</a></li><li><a href="#branch">Branch</a></li><li><a href="#tags">Tags</a></li><li><a href="#stash">Stash</a></li><li><a href="#merge">Merge</a></li><li><a href="#clean">Clean</a></li><li><a href="#credential-store">Credential store</a></li><li><a href="#git-layers">Git Layers</a><ol><li><a href="#git-as-a-%22persistant-map%22">Git as a &quot;Persistant Map&quot;</a></li></ol></li><li><a href="#git's-straightforward-object-model">Git's straightforward object model</a><ol><li><a href="#as-a-revision-control-system">As a revision control system</a></li></ol></li><li><a href="#links-%26-referenzen">Links &amp; Referenzen</a></li></ol>
       </nav></aside>
     <h2 id="commit" tabindex="-1">Commit</h2>

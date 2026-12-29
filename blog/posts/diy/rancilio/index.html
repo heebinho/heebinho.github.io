@@ -1,33 +1,103 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rancilio Silvia Rebuild</title>
+    <meta name="color-scheme" content="dark light"><title>Rancilio Silvia Rebuild | renatoheeb.com</title>
+    <meta name="description" content="Rancilio Silvia rebuild mit Gaggimate pro mod">
+    <link rel="canonical" href="https://renatoheeb.com/blog/posts/diy/rancilio/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Rancilio Silvia Rebuild | renatoheeb.com">
+    <meta property="og:description" content="Rancilio Silvia rebuild mit Gaggimate pro mod">
+    <meta property="og:url" content="https://renatoheeb.com/blog/posts/diy/rancilio/">
+    <meta property="og:site_name" content="renatoheeb.com">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="/assets/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="/assets/favicon/site.webmanifest">
     <link rel="stylesheet" type="text/css" href="/assets/main.css">
-    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Feed">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="renatoheeb.com Atom Feed">
+    <link rel="alternate" type="application/feed+json" href="/feed.json" title="renatoheeb.com JSON Feed">
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="LLMs.txt">
+    <link rel="alternate" type="text/markdown" href="https://renatoheeb.com/blog/posts/diy/rancilio.md" title="Markdown version">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/fontawesome.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/brands.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/solid.min.css">
     
-    <link rel="stylesheet" type="text/css" href="/assets/highlight/styles/ascetic.css">
+    <link rel="stylesheet" type="text/css" id="hljs-theme" href="/assets/highlight/styles/tokyo-night-dark.min.css">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            var hljsLink = document.getElementById('hljs-theme');
+            if (hljsLink) hljsLink.href = '/assets/highlight/styles/ascetic.css';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script src="/assets/highlight/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://renatoheeb.com/#person",
+      "name": "Renato Heeb",
+      "url": "https://renatoheeb.com/about/",
+      "jobTitle": "Software Entwickler & Wirtschaftsinformatiker",
+      "sameAs": [
+        "https://mstdn.social/@heebelcraft",
+        "https://github.com/heebinho",
+        "https://bookwyrm.social/user/heebinho",
+        "https://www.strava.com/athletes/heebinho"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://renatoheeb.com/#website",
+      "url": "https://renatoheeb.com/",
+      "name": "renatoheeb.com",
+      "description": "From time to time I'll share some impressions and other unpredictable gems 💎",
+      "author": {
+        "@id": "https://renatoheeb.com/#person"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://renatoheeb.com/blog/posts/diy/rancilio/#article",
+      "headline": "Rancilio Silvia Rebuild",
+      "description": "Rancilio Silvia rebuild mit Gaggimate pro mod",
+      "datePublished": "2026-08-14",
+      "url": "https://renatoheeb.com/blog/posts/diy/rancilio/",
+      "mainEntityOfPage": "https://renatoheeb.com/blog/posts/diy/rancilio/",
+      "author": {
+        "@id": "https://renatoheeb.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://renatoheeb.com/#website"
+      },
+      "keywords": [
+        "diy"
+      ]
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     
           <header class="header">
         <div class="header__content">
-          <h1 class="site-title-lowercase">
-            <a href="/">
-              renatoheeb.com
-            </a>
-          </h1>
+          
+            <p class="site-title-lowercase">
+              <a href="/">renatoheeb.com</a>
+            </p>
+          
 
           
             <nav class="nav">
@@ -66,6 +136,11 @@
                     <a href="/about/">About</a>
                   </li>
                 
+                <li class="nav-item">
+                  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                  </button>
+                </li>
               </ul>
             </nav>
 
@@ -75,15 +150,15 @@
       </header>
       <main class="main">
         
-<time class="font-bold ">14 August 2026</time>
-<article class="prose lg:prose-xl my-10">
+<time class="font-bold " datetime="2026-08-14">14 August 2026</time>
+<article class="prose dark:prose-invert lg:prose-xl my-10">
     <h1>Rancilio Silvia Rebuild</h1>
-    <aside class="prose lg:prose-xl my-5"></aside>
+    <aside class="prose dark:prose-invert lg:prose-xl my-5"></aside>
     <p>Vor Kurzem konnte ich eine gebrauchte Rancilio Silvia auf Tutti für 250 Franken kaufen.
 Der Haken daran: eine schlecht gewartete Maschine mit viel Rost und Kalk.
 Allerdings die ideale Ausgangsbasis für einen Gaggimate-Umbau. Der Rebuild/Umbau gestaltete sich aufwendiger als gedacht, das Ergebnis ist jedoch top.</p>
 <a href="https://photos.app.goo.gl/XyPnW23JSv5QJScYA" target="_blank">
-<picture><source type="image/webp" srcset="/img/nux89KLJRW-4080.webp 4080w"><img alt="A " src="/img/nux89KLJRW-4080.jpeg" width="4080" height="3072"></picture>
+<picture><source type="image/webp" srcset="/img/nux89KLJRW-4080.webp"><img alt="A " src="/img/nux89KLJRW-4080.jpeg" width="4080" height="3072"></picture>
 Rancilio Silvia & Gaggimate
 </a>
 <p>Nun der schwierige Part - guata Kaffi. 😅</p>

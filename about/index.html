@@ -1,33 +1,94 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About</title>
+    <meta name="color-scheme" content="dark light"><title>About | renatoheeb.com</title>
+    <meta name="description" content="About Renato Heeb — software developer based in Zürich &amp; Chur sharing notes on tech, travel, biking, and DIY.">
+    <link rel="canonical" href="https://renatoheeb.com/about/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About | renatoheeb.com">
+    <meta property="og:description" content="About Renato Heeb — software developer based in Zürich &amp; Chur sharing notes on tech, travel, biking, and DIY.">
+    <meta property="og:url" content="https://renatoheeb.com/about/">
+    <meta property="og:site_name" content="renatoheeb.com">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="/assets/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="/assets/favicon/site.webmanifest">
     <link rel="stylesheet" type="text/css" href="/assets/main.css">
-    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Feed">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="renatoheeb.com Atom Feed">
+    <link rel="alternate" type="application/feed+json" href="/feed.json" title="renatoheeb.com JSON Feed">
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="LLMs.txt">
+    <link rel="alternate" type="text/markdown" href="https://renatoheeb.com/about.md" title="Markdown version">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/fontawesome.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/brands.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/solid.min.css">
     
-    <link rel="stylesheet" type="text/css" href="/assets/highlight/styles/ascetic.css">
+    <link rel="stylesheet" type="text/css" id="hljs-theme" href="/assets/highlight/styles/tokyo-night-dark.min.css">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            var hljsLink = document.getElementById('hljs-theme');
+            if (hljsLink) hljsLink.href = '/assets/highlight/styles/ascetic.css';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script src="/assets/highlight/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://renatoheeb.com/#person",
+      "name": "Renato Heeb",
+      "url": "https://renatoheeb.com/about/",
+      "jobTitle": "Software Entwickler & Wirtschaftsinformatiker",
+      "sameAs": [
+        "https://mstdn.social/@heebelcraft",
+        "https://github.com/heebinho",
+        "https://bookwyrm.social/user/heebinho",
+        "https://www.strava.com/athletes/heebinho"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://renatoheeb.com/#website",
+      "url": "https://renatoheeb.com/",
+      "name": "renatoheeb.com",
+      "description": "From time to time I'll share some impressions and other unpredictable gems 💎",
+      "author": {
+        "@id": "https://renatoheeb.com/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://renatoheeb.com/about/#profile",
+      "url": "https://renatoheeb.com/about/",
+      "name": "About",
+      "mainEntity": {
+        "@id": "https://renatoheeb.com/#person"
+      }
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     
           <header class="header">
         <div class="header__content">
-          <h1 class="site-title-lowercase">
-            <a href="/">
-              renatoheeb.com
-            </a>
-          </h1>
+          
+            <p class="site-title-lowercase">
+              <a href="/">renatoheeb.com</a>
+            </p>
+          
 
           
             <nav class="nav">
@@ -68,6 +129,11 @@
                     <a href="/about/" aria-current="page">About</a>
                   </li>
                 
+                <li class="nav-item">
+                  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                  </button>
+                </li>
               </ul>
             </nav>
 
@@ -77,32 +143,153 @@
       </header>
       <main class="main">
         
-<contact class="prose">
-  <div class="">
-    <p class="text-xl ">From time to time I'll share some impressions and other unpredictable gems 💎</p>
-  </div>
-
-  <div class="">
-    <div class="ml-0 w-60 ">
-      <picture><source type="image/webp" srcset="/img/n7eavD4zXo-1000.webp 1000w"><img src="/img/n7eavD4zXo-1000.jpeg" alt="Biking" width="1000" height="750"></picture>
+<section class="about">
+  <header class="about__hero">
+    <div class="about__photo">
+      <picture><source type="image/webp" srcset="/img/n7eavD4zXo-1000.webp"><img src="/img/n7eavD4zXo-1000.jpeg" alt="Renato Heeb biking" width="1000" height="750"></picture>
     </div>
-  </div>
+    <div class="about__intro">
+      <h1 class="about__name">Renato Heeb</h1>
+      <p class="about__role">Software Entwickler &amp; Wirtschaftsinformatiker</p>
+      <div class="about__meta">
+        <span class="about__meta-item">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>Zürich | Chur</span>
+        </span>
+        <span class="about__meta-item">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span>DE · EN · IT</span>
+        </span>
+      </div>
+      <p class="about__tagline">From time to time I&#39;ll share some impressions and other unpredictable gems 💎</p>
+    </div>
+  </header>
 
-  <p class="mt-4">The easiest way to get in touch, is by <button class="" onclick="alert('renato' + '@' + document.domain);"><span class="text-cyan-700 underline">mail.</span></button> </p>
-  
-<ul class="list-none">
-  <li><i class="fa-solid fa-mug-hot"></i></li>
-  
-  
-  
-  <li><i class="fa-solid fa-pepper-hot"></i></li>
-  <li><i class="fa-solid fa-fish-fins"></i></li>
-  <li><i class="fa-solid fa-bicycle"></i></li>
-  <li></li>
-  
-</ul>
-</contact>
+  <section class="about__section" aria-labelledby="about-into">
+    <h2 class="about__section-title" id="about-into">Into</h2>
+    <ul class="about__pills">
+      <li class="about__pill">
+        <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+        <span>Coffee</span>
+      </li>
+      <li class="about__pill">
+        <i class="fa-solid fa-pepper-hot" aria-hidden="true"></i>
+        <span>Spicy food</span>
+      </li>
+      <li class="about__pill">
+        <i class="fa-solid fa-bicycle" aria-hidden="true"></i>
+        <span>Cycling</span>
+      </li>
+      <li class="about__pill">
+        <i class="fa-solid fa-futbol" aria-hidden="true"></i>
+        <span>Football</span>
+      </li>
+      <li class="about__pill">
+        <i class="fa-solid fa-table-tennis-paddle-ball" aria-hidden="true"></i>
+        <span>Squash</span>
+      </li>
+      <li class="about__pill">
+        <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
+        <span>Fitness</span>
+      </li>
+    </ul>
+  </section>
 
+  <section class="about__section" aria-labelledby="about-contact">
+    <h2 class="about__section-title" id="about-contact">Get in touch</h2>
+    <div class="about__contact-card">
+      <p class="about__contact-text">The easiest way to reach me is by email.</p>
+      <div class="about__contact-actions">
+        <button type="button" class="about__btn" id="reveal-email">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <span>Reveal email</span>
+        </button>
+        <span class="about__email-reveal" id="email-result" hidden="">
+          <a class="about__email-link" id="email-link" href="#"></a>
+          <button type="button" class="about__copy-btn" id="copy-email" aria-label="Copy email address">
+            <i class="fa-solid fa-copy" aria-hidden="true"></i>
+            <span>Copy</span>
+          </button>
+        </span>
+      </div>
+      <p class="about__pgp">
+        <i class="fa-solid fa-key" aria-hidden="true"></i>
+        End-to-end encrypted email supported via <a href="/blog/posts/tech/e2e-encryption/">OpenPGP Web Key Directory</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="about__section" aria-labelledby="about-elsewhere">
+    <h2 class="about__section-title" id="about-elsewhere">Elsewhere</h2>
+    <ul class="about__links">
+      
+        
+          <li>
+            <a class="about__link" href="https://mstdn.social/@heebelcraft" rel="me noopener noreferrer" target="_blank">
+              
+                <i class="fa-brands fa-mastodon" aria-hidden="true"></i>
+              
+              <span>Mastodon</span>
+            </a>
+          </li>
+        
+      
+        
+          <li>
+            <a class="about__link" href="https://github.com/heebinho" target="_blank" rel="noopener noreferrer">
+              
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              
+              <span>Github</span>
+            </a>
+          </li>
+        
+      
+        
+      
+        
+          <li>
+            <a class="about__link" href="https://bookwyrm.social/user/heebinho" target="_blank" rel="noopener noreferrer">
+              
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+              
+              <span>Bookwyrm</span>
+            </a>
+          </li>
+        
+      
+        
+          <li>
+            <a class="about__link" href="https://www.strava.com/athletes/heebinho" target="_blank" rel="noopener noreferrer">
+              
+                <i class="fa-brands fa-strava" aria-hidden="true"></i>
+              
+              <span>Strava</span>
+            </a>
+          </li>
+        
+      
+      <li>
+        <a class="about__link" href="/feed.xml">
+          <i class="fa-solid fa-rss" aria-hidden="true"></i>
+          <span>Atom Feed</span>
+        </a>
+      </li>
+      <li>
+        <a class="about__link" href="/feed.json">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <span>JSON Feed</span>
+        </a>
+      </li>
+      <li>
+        <a class="about__link" href="/llms.txt">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <span>llms.txt</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</section>
 
       </main>
           <footer class="footer">

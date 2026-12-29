@@ -1,33 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Classics</title>
+    <meta name="color-scheme" content="dark light"><title>Classics | renatoheeb.com</title>
+    <meta name="description" content="All posts tagged “classics”">
+    <link rel="canonical" href="https://renatoheeb.com/tags/classics/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Classics | renatoheeb.com">
+    <meta property="og:description" content="All posts tagged “classics”">
+    <meta property="og:url" content="https://renatoheeb.com/tags/classics/">
+    <meta property="og:site_name" content="renatoheeb.com">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="/assets/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="/assets/favicon/site.webmanifest">
     <link rel="stylesheet" type="text/css" href="/assets/main.css">
-    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Feed">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="renatoheeb.com Atom Feed">
+    <link rel="alternate" type="application/feed+json" href="/feed.json" title="renatoheeb.com JSON Feed">
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="LLMs.txt">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/fontawesome.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/brands.min.css">
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/solid.min.css">
     
-    <link rel="stylesheet" type="text/css" href="/assets/highlight/styles/ascetic.css">
+    <link rel="stylesheet" type="text/css" id="hljs-theme" href="/assets/highlight/styles/tokyo-night-dark.min.css">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            var hljsLink = document.getElementById('hljs-theme');
+            if (hljsLink) hljsLink.href = '/assets/highlight/styles/ascetic.css';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script src="/assets/highlight/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://renatoheeb.com/#person",
+      "name": "Renato Heeb",
+      "url": "https://renatoheeb.com/about/",
+      "jobTitle": "Software Entwickler & Wirtschaftsinformatiker",
+      "sameAs": [
+        "https://mstdn.social/@heebelcraft",
+        "https://github.com/heebinho",
+        "https://bookwyrm.social/user/heebinho",
+        "https://www.strava.com/athletes/heebinho"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://renatoheeb.com/#website",
+      "url": "https://renatoheeb.com/",
+      "name": "renatoheeb.com",
+      "description": "From time to time I'll share some impressions and other unpredictable gems 💎",
+      "author": {
+        "@id": "https://renatoheeb.com/#person"
+      }
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     
           <header class="header">
         <div class="header__content">
-          <h1 class="site-title-lowercase">
-            <a href="/">
-              renatoheeb.com
-            </a>
-          </h1>
+          
+            <p class="site-title-lowercase">
+              <a href="/">renatoheeb.com</a>
+            </p>
+          
 
           
             <nav class="nav">
@@ -66,6 +117,11 @@
                     <a href="/about/">About</a>
                   </li>
                 
+                <li class="nav-item">
+                  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                  </button>
+                </li>
               </ul>
             </nav>
 
@@ -80,7 +136,7 @@
 <ul class="post-list">
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2014-04-04">
             4 April 2014
@@ -98,15 +154,13 @@
         <a href="/blog/posts/travel/america/">North America</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Töff-Tour durch Canada und die USA 2014</p>
-<picture><source type="image/webp" srcset="/tags/classics/CmJVOeM7fi-900.webp 900w"><img src="/tags/classics/CmJVOeM7fi-900.jpeg" style="max-width: 50%" alt="redwood-tree-bike" border="0" width="900" height="1600"></picture>
-<h2 id="alben" ...<="" p="">
+      <p class="post-list__excerpt">Töff-Tour durch Canada und die USA 2014 Alben Canada First Impressions Go west... East-west recap Northern BC, Alaska, Vancouver Island Okanagan, Vancouver, US-West-Coast Off to Florida</p>
 
-      <a class="post-list__read-more" href="/blog/posts/travel/america/">read article</a>
-    </h2></li>
+      <a class="post-list__read-more" href="/blog/posts/travel/america/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2020-01-03">
             3 January 2020
@@ -125,15 +179,13 @@
         <a href="/blog/posts/travel/australia/">Australia</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><h2 id="von-sydney-nach-melbourne" tabindex="-1">Von Sydney nach Melbourne</h2>
-<p>Sydney, Grand Pacific Drive, Canberra, Great Alpine Road, Melbourne</p>
-<p><a...< p="">
+      <p class="post-list__excerpt">Von Sydney nach Melbourne Sydney, Grand Pacific Drive, Canberra, Great Alpine Road, Melbourne --&gt; Album Sydney to Melbourne Von Melbourne nach Adelaide Melbourne, Great Ocean Road, Mount Gambier,...</p>
 
-      <a class="post-list__read-more" href="/blog/posts/travel/australia/">read article</a>
-    </a...<></p></li>
+      <a class="post-list__read-more" href="/blog/posts/travel/australia/">Read article →</a>
+    </li>
   
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="2020-04-04">
             4 April 2020
@@ -151,11 +203,10 @@
         <a href="/blog/posts/travel/new-zealand/">New Zealand</a>
       </h3>
 
-      <p class="post-list__excerpt"></p><p>Auckland, Coromandel, Taupo, Forgotten World, Wellington, West Coast, Christchurch</p>
-<p><a href="https://photos.app.goo.gl/eMsz1TTy4fTt2Mw66" target="_blank" style="border:0;"><img...< p="">
+      <p class="post-list__excerpt">Auckland, Coromandel, Taupo, Forgotten World, Wellington, West Coast, Christchurch --&gt; Album New Zealand</p>
 
-      <a class="post-list__read-more" href="/blog/posts/travel/new-zealand/">read article</a>
-    </img...<></a></p></li>
+      <a class="post-list__read-more" href="/blog/posts/travel/new-zealand/">Read article →</a>
+    </li>
   
 </ul>
       </main>

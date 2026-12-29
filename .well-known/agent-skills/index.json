@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "read-renatoheeb",
+      "type": "skill-md",
+      "description": "Discover and read articles, travel logs, tech notes, and author profile from renatoheeb.com using llms.txt, Markdown mirrors, and JSON/Atom feeds.",
+      "url": "/.well-known/agent-skills/read-renatoheeb/SKILL.md",
+      "digest": "sha256:9390e6682b36dd7ca2a490641e4a4388f05aa40c5eb1e42791400bca94a58e03"
+    }
+  ]
+}
