@@ -1,11 +1,13 @@
 ---
 title: Travel Blog
+description: Travel stories and photo journals from around the world.
 layout: base.njk
 permalink: /blog/posts/travel/
 eleventyNavigation:
   key: Travel Blog
   order: 1
 ---
+<h1 class="visually-hidden">{{ title }}</h1>
 {% set postslist = collections.travel | reverse  %}
 
 {% include "postslist.njk" %}

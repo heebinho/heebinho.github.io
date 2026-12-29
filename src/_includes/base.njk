@@ -1,23 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang or 'en' }}" data-theme="dark">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }}</title>
+    <meta name="color-scheme" content="dark light">
+    {%- set pageTitle -%}
+      {%- if title and page.url != "/" -%}{{ title }} | {{ site.name }}{%- else -%}{{ site.name }}{%- if title %} — {{ title }}{%- endif -%}{%- endif -%}
+    {%- endset -%}
+    {%- set pageDescription = description or site.description -%}
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDescription }}">
+    {%- if noindex %}
+    <meta name="robots" content="noindex, nofollow">
+    {%- else %}
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    {%- endif %}
+    <meta property="og:type" content="{% if layout == 'post.njk' %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ pageTitle }}">
+    <meta property="og:description" content="{{ pageDescription }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="/assets/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="/assets/favicon/site.webmanifest">
     <link rel="stylesheet" type="text/css" href="/assets/main.css"/>
-    <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Feed">
+    <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.name }} Atom Feed">
+    <link rel="alternate" type="application/feed+json" href="/feed.json" title="{{ site.name }} JSON Feed">
+    <link rel="describedby" type="text/plain" href="/llms.txt" title="LLMs.txt">
+    {%- if page.url | hasMarkdownMirror(layout, eleventyExcludeFromCollections) %}
+    <link rel="alternate" type="text/markdown" href="{{ site.url }}{{ page.url | markdownUrl }}" title="Markdown version">
+    {%- endif %}
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/fontawesome.min.css"/>
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/brands.min.css"/>
     <link rel="stylesheet" type="text/css" href="/assets/fontawesome/css/solid.min.css"/>
     {# <link rel="stylesheet" type="text/css" href="/assets/css/tokyo-night-dark.css"/> #}
-    <link rel="stylesheet" type="text/css" href="/assets/highlight/styles/ascetic.css"/>
+    <link rel="stylesheet" type="text/css" id="hljs-theme" href="/assets/highlight/styles/tokyo-night-dark.min.css"/>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            var hljsLink = document.getElementById('hljs-theme');
+            if (hljsLink) hljsLink.href = '/assets/highlight/styles/ascetic.css';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script src="/assets/highlight/highlight.min.js"></script>
     <script>hljs.highlightAll();</script>
+    {%- if not noindex %}
+    <script type="application/ld+json">
+    {{ { site: site, contact: contact, page: page, title: title, description: description, date: date, tags: tags, layout: layout, eleventyExcludeFromCollections: eleventyExcludeFromCollections } | buildJsonLd | safe }}
+    </script>
+    {%- endif %}
   </head>
   <body>
     

@@ -1,0 +1,20 @@
+---
+permalink: /blog/posts/tech.md
+eleventyExcludeFromCollections: true
+layout: false
+---
+# Tech Blog
+
+> Tech notes, cheatsheets, and software engineering posts.
+
+- HTML version: {{ site.url }}/blog/posts/tech/
+- Site index: {{ site.url }}/llms.txt
+
+## Posts
+
+{%- for post in collections.publishedPosts %}
+  {%- set ptags = post.data.tags | publicTags %}
+  {%- if "tech" in ptags %}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url | markdownUrl }}) ({{ post.date | htmlDateString }}){% if post.data.description %} — {{ post.data.description | safe }}{% endif %}
+  {%- endif %}
+{%- endfor %}

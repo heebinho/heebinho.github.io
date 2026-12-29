@@ -1,7 +1,7 @@
 <ul class="post-list">
   {% for post in postslist %}
     <li class="post-list__item">
-      <div>
+      <div class="post-list__header">
         <div class="post-list__meta">
           <time datetime="{{ post.date | htmlDateString }}">
             {{ post.date | readableDate }}
@@ -24,7 +24,7 @@
 
       <p class="post-list__excerpt">{{ post.templateContent | excerpt | safe  }}</p>
 
-      <a class="post-list__read-more" href="{{ post.url }}">read article</a>
+      <a class="post-list__read-more" href="{{ post.url }}">Read article →</a>
     </li>
   {% endfor %}
 </ul>

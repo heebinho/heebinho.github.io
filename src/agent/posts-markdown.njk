@@ -1,0 +1,22 @@
+---
+pagination:
+  data: collections.publishedPosts
+  size: 1
+  alias: post
+permalink: "{{ post.url | markdownUrl }}"
+eleventyExcludeFromCollections: true
+layout: false
+---
+# {{ post.data.title | safe }}
+
+- URL: {{ site.url }}{{ post.url }}
+- Date: {{ post.date | htmlDateString }}
+{%- if post.data.description %}
+- Description: {{ post.data.description | safe }}
+{%- endif %}
+{%- set ptags = post.data.tags | publicTags %}
+{%- if ptags | length %}
+- Tags: {{ ptags | join(", ") }}
+{%- endif %}
+
+{{ post | cleanPostMarkdown | safe }}

@@ -11,11 +11,20 @@
 
 .tags a {
   text-decoration: none;
-  color: rgb(117, 117, 117);
+  color: var(--muted-color);
+}
+
+.home-intro {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--muted-color);
+  max-width: 60ch;
 }
 
 .post-list__wrapper {
-  margin-top: 6rem;
+  margin-top: 0;
 }
 
 .post-list__heading {
@@ -30,33 +39,38 @@
 .post-list__item {
   display: flex;
   flex-direction: column;
-  padding-bottom: 3rem;
-  padding-top: 3rem;
-  border-top: 1px solid rgba(230, 230, 230, 1);
+  padding-bottom: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
 }
 
-
+.post-list__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
 
 .post-list__title {
   font-size: var(--text-2xl);
   margin-top: 0.5rem;
+  font-weight: 500;
 }
 
 .post-list__title a {
-  font-weight: normal;
+  font-weight: 500;
   text-decoration: none;
-  color: rgb(41, 41, 41);
+  color: var(--heading-color);
 }
 
 .post-list__title a:hover {
-  /* color: var(--accent); */
-  text-decoration: underline;
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .post-list__meta {
   font-size: var(--text-sm);
-  margin-top: 1rem;
-  color: rgb(117, 117, 117);
+  color: var(--muted-color);
 }
 
 .post-list__meta > * + * {
@@ -64,35 +78,38 @@
 }
 
 .post-list__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
   text-decoration: none;
   font-size: var(--text-sm);
-  margin-top: 0.5rem;
 }
 
 .post-list__tags a {
   text-decoration: none;
-  color: rgb(117, 117, 117);
+  color: var(--muted-color);
 }
 
 .post-list__tags a:hover {
   color: var(--accent);
 }
 
-.post-list__tags > * + * {
-  margin-left: 1rem;
-}
-
 .post-list__excerpt {
-  margin-top: 1rem;
-  color: rgba(0, 0, 0, 0.8);
+  margin-top: 0.65rem;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--color);
+  opacity: 0.9;
 }
 
 .post-list__read-more {
   width: fit-content;
-  font-size: 1rem;
-  text-transform: capitalize;
-  margin-top: 1rem;
-  text-decoration: underline;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-transform: none;
+  margin-top: 0.85rem;
+  text-decoration: none;
+  color: var(--accent);
 }
 
 .post-list__read-more:hover {

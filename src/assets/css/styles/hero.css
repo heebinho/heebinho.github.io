@@ -30,7 +30,7 @@
   cursor: pointer;
   position: absolute;
   bottom: 2rem;
-  border: 2px solid rgb(0, 0, 0, 0.4);
+  border: 2px solid var(--border-color);
   border-radius: 50%;
   width: 2.5rem;
   height: 2.5rem;
@@ -42,6 +42,6 @@
 
 .hero__skip-link svg {
   transition: opacity 0.2s ease-in-out;
-  stroke: rgb(0, 0, 0, 0.4);
+  stroke: var(--muted-color);
   /* color: rgb(41, 41, 41); */
 }

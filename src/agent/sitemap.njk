@@ -1,0 +1,34 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+layout: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{ site.url }}/</loc>
+    {%- if collections.publishedPosts | length %}
+    <lastmod>{{ collections.publishedPosts[0].date | htmlDateString }}</lastmod>
+    {%- endif %}
+  </url>
+  <url>
+    <loc>{{ site.url }}/about/</loc>
+  </url>
+  <url>
+    <loc>{{ site.url }}/blog/posts/tech/</loc>
+  </url>
+  <url>
+    <loc>{{ site.url }}/blog/posts/travel/</loc>
+  </url>
+  {%- for post in collections.publishedPosts %}
+  <url>
+    <loc>{{ site.url }}{{ post.url }}</loc>
+    <lastmod>{{ post.date | htmlDateString }}</lastmod>
+  </url>
+  {%- endfor %}
+  {%- for tag in collections.publicTagList %}
+  <url>
+    <loc>{{ site.url }}/tags/{{ tag }}/</loc>
+  </url>
+  {%- endfor %}
+</urlset>

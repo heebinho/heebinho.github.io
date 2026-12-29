@@ -1,0 +1,40 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+layout: false
+---
+# {{ site.name }} — Full Content
+
+> Personal website and blog of {{ contact.name }} — notes on technology, travel, outdoor bike & hike trips, and DIY projects.
+
+- Author: {{ contact.name }} ({{ contact.occupation | safe }})
+- Location: {{ contact.location }}
+- Languages: Posts are written in German (de) and English (en)
+- Content policy: `search=yes, ai-input=yes, ai-train=no` (see {{ site.url }}/robots.txt)
+- Social profiles:
+{%- for item in contact.socialLinks %}
+  {%- if item.name != "goodreads" %}
+  - {{ item.name | capitalize }}: {{ item.url }}
+  {%- endif %}
+{%- endfor %}
+- OpenPGP: Web Key Directory enabled (see {{ site.url }}/blog/posts/tech/e2e-encryption.md)
+
+{%- for post in collections.publishedPosts %}
+
+---
+
+## {{ post.data.title | safe }}
+
+- URL: {{ site.url }}{{ post.url }}
+- Markdown: {{ site.url }}{{ post.url | markdownUrl }}
+- Date: {{ post.date | htmlDateString }}
+{%- if post.data.description %}
+- Description: {{ post.data.description | safe }}
+{%- endif %}
+{%- set ptags = post.data.tags | publicTags %}
+{%- if ptags | length %}
+- Tags: {{ ptags | join(", ") }}
+{%- endif %}
+
+{{ post | cleanPostMarkdown | safe }}
+{%- endfor %}

@@ -1,5 +1,6 @@
 ---
 title: About
+description: About Renato Heeb — software developer based in Zürich & Chur sharing notes on tech, travel, biking, and DIY.
 layout: base.njk
 permalink: /about/
 eleventyNavigation:
@@ -7,29 +8,125 @@ eleventyNavigation:
   order: 3
 ---
 
-<contact class="prose">
-  <div class="">
-    <p class="text-xl ">From time to time I'll share some impressions and other unpredictable gems 💎</p>
-  </div>
-
-  <div class="">
-    <div class="ml-0 w-60 ">
-      <img src="/assets/img/biking-1000.jpg" alt="Biking">
+<section class="about">
+  <header class="about__hero">
+    <div class="about__photo">
+      <img src="/assets/img/biking-1000.jpg" alt="Renato Heeb biking">
     </div>
-  </div>
+    <div class="about__intro">
+      <h1 class="about__name">{{ contact.name }}</h1>
+      <p class="about__role">{{ contact.occupation }}</p>
+      <div class="about__meta">
+        <span class="about__meta-item">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>{{ contact.location }}</span>
+        </span>
+        <span class="about__meta-item">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span>DE · EN · IT</span>
+        </span>
+      </div>
+      <p class="about__tagline">{{ site.description }}</p>
+    </div>
+  </header>
 
-  <p class="mt-4">The easiest way to get in touch, is by <button class="" onclick="alert('renato' + '@' + document.domain);"><span class="text-cyan-700 underline">mail.</span></button> </p>
-  
-<ul class="list-none">
-  <li><i class="fa-solid fa-mug-hot"></i></li>
-  
-  
-  
-  <li><i class="fa-solid fa-pepper-hot"></i></li>
-  <li><i class="fa-solid fa-fish-fins"></i></li>
-  <li><i class="fa-solid fa-bicycle"></i></li>
-  <li></li>
-  
-</ul>
-</contact>
+  <section class="about__section" aria-labelledby="about-into">
+    <h2 class="about__section-title" id="about-into">Into</h2>
+    <ul class="about__pills">
+      <li class="about__pill">
+        <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+        <span>Coffee</span>
+      </li>
+      <li class="about__pill">
+        <i class="fa-solid fa-pepper-hot" aria-hidden="true"></i>
+        <span>Spicy food</span>
+      </li>
+      <li class="about__pill">
+        <i class="fa-solid fa-bicycle" aria-hidden="true"></i>
+        <span>Cycling</span>
+      </li>
+      <li class="about__pill">
+        <i class="fa-solid fa-futbol" aria-hidden="true"></i>
+        <span>Football</span>
+      </li>
+      <li class="about__pill">
+        <i class="fa-solid fa-table-tennis-paddle-ball" aria-hidden="true"></i>
+        <span>Squash</span>
+      </li>
+      <li class="about__pill">
+        <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
+        <span>Fitness</span>
+      </li>
+    </ul>
+  </section>
 
+  <section class="about__section" aria-labelledby="about-contact">
+    <h2 class="about__section-title" id="about-contact">Get in touch</h2>
+    <div class="about__contact-card">
+      <p class="about__contact-text">The easiest way to reach me is by email.</p>
+      <div class="about__contact-actions">
+        <button type="button" class="about__btn" id="reveal-email">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <span>Reveal email</span>
+        </button>
+        <span class="about__email-reveal" id="email-result" hidden>
+          <a class="about__email-link" id="email-link" href="#"></a>
+          <button type="button" class="about__copy-btn" id="copy-email" aria-label="Copy email address">
+            <i class="fa-solid fa-copy" aria-hidden="true"></i>
+            <span>Copy</span>
+          </button>
+        </span>
+      </div>
+      <p class="about__pgp">
+        <i class="fa-solid fa-key" aria-hidden="true"></i>
+        End-to-end encrypted email supported via <a href="/blog/posts/tech/e2e-encryption/">OpenPGP Web Key Directory</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="about__section" aria-labelledby="about-elsewhere">
+    <h2 class="about__section-title" id="about-elsewhere">Elsewhere</h2>
+    <ul class="about__links">
+      {% for item in contact.socialLinks %}
+        {% if item.name != "goodreads" %}
+          <li>
+            <a
+              class="about__link"
+              href="{{ item.url | url }}"
+              {% if item.name == "mastodon" %}rel="me noopener noreferrer" target="_blank"{% elseif item.external %}target="_blank" rel="noopener noreferrer"{% endif %}
+            >
+              {% if item.name == "mastodon" %}
+                <i class="fa-brands fa-mastodon" aria-hidden="true"></i>
+              {% elseif item.name == "github" %}
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              {% elseif item.name == "bookwyrm" %}
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+              {% elseif item.name == "strava" %}
+                <i class="fa-brands fa-strava" aria-hidden="true"></i>
+              {% endif %}
+              <span>{{ item.name | capitalize }}</span>
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+      <li>
+        <a class="about__link" href="/feed.xml">
+          <i class="fa-solid fa-rss" aria-hidden="true"></i>
+          <span>Atom Feed</span>
+        </a>
+      </li>
+      <li>
+        <a class="about__link" href="/feed.json">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <span>JSON Feed</span>
+        </a>
+      </li>
+      <li>
+        <a class="about__link" href="/llms.txt">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <span>llms.txt</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</section>

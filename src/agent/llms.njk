@@ -1,0 +1,71 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+layout: false
+---
+# {{ site.name }}
+
+> Personal website and blog of {{ contact.name }} — notes on technology, travel, outdoor bike & hike trips, and DIY projects.
+
+- Author: {{ contact.name }} ({{ contact.occupation | safe }})
+- Location: {{ contact.location }}
+- Languages: Posts are written in German (de) and English (en)
+- Content policy: `search=yes, ai-input=yes, ai-train=no` (see [robots.txt]({{ site.url }}/robots.txt))
+- Social profiles:
+{%- for item in contact.socialLinks %}
+  {%- if item.name != "goodreads" %}
+  - [{{ item.name | capitalize }}]({{ item.url }})
+  {%- endif %}
+{%- endfor %}
+- OpenPGP: [Web Key Directory setup]({{ site.url }}/blog/posts/tech/e2e-encryption.md)
+
+## Core Pages
+
+- [Home]({{ site.url }}/index.md): Spotlight posts and site overview ([HTML]({{ site.url }}/))
+- [About]({{ site.url }}/about.md): Author profile, social links, and OpenPGP discovery ([HTML]({{ site.url }}/about/))
+- [Tech Blog]({{ site.url }}/blog/posts/tech.md): Tech notes, cheatsheets, and software engineering posts ([HTML]({{ site.url }}/blog/posts/tech/))
+- [Travel Blog]({{ site.url }}/blog/posts/travel.md): Travel stories and photo journals from around the world ([HTML]({{ site.url }}/blog/posts/travel/))
+
+## Machine-Readable Endpoints
+
+- [llms-full.txt]({{ site.url }}/llms-full.txt): Single-file Markdown bundle of all published posts (inline base64 images stripped)
+- [JSON Feed]({{ site.url }}/feed.json): JSON Feed 1.1 containing all published posts with cleaned Markdown text
+- [Atom Feed]({{ site.url }}/feed.xml): Atom feed of selected RSS-tagged posts
+- [Sitemap]({{ site.url }}/sitemap.xml): XML sitemap of all public pages, posts, and tags
+- [API Catalog]({{ site.url }}/.well-known/api-catalog): RFC 9727 Linkset catalog of feeds and discovery resources
+- [Agent Skills Index]({{ site.url }}/.well-known/agent-skills/index.json): Agent Skills discovery index with SHA-256 verification digest
+
+## Spotlight
+
+{%- for post in collections.front | reverse %}
+  {%- if post.data.title and post.data.layout and post.data.eleventyExcludeFromCollections != true %}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url | markdownUrl }}) ({{ post.date | htmlDateString }}){% if post.data.description %}: {{ post.data.description | safe }}{% endif %}
+  {%- endif %}
+{%- endfor %}
+
+## Tech Blog
+
+{%- for post in collections.publishedPosts %}
+  {%- set ptags = post.data.tags | publicTags %}
+  {%- if "tech" in ptags %}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url | markdownUrl }}) ({{ post.date | htmlDateString }}){% if post.data.description %}: {{ post.data.description | safe }}{% endif %}
+  {%- endif %}
+{%- endfor %}
+
+## Travel Blog
+
+{%- for post in collections.publishedPosts %}
+  {%- set ptags = post.data.tags | publicTags %}
+  {%- if "travel" in ptags %}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url | markdownUrl }}) ({{ post.date | htmlDateString }}){% if post.data.description %}: {{ post.data.description | safe }}{% endif %}
+  {%- endif %}
+{%- endfor %}
+
+## Other Posts
+
+{%- for post in collections.publishedPosts %}
+  {%- set ptags = post.data.tags | publicTags %}
+  {%- if "tech" not in ptags and "travel" not in ptags %}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url | markdownUrl }}) ({{ post.date | htmlDateString }}){% if post.data.description %}: {{ post.data.description | safe }}{% endif %}
+  {%- endif %}
+{%- endfor %}

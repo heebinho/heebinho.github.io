@@ -1,5 +1,6 @@
 ---
 title: Tech Blog
+description: Tech notes, cheatsheets, and software engineering posts.
 layout: base.njk
 permalink: /blog/posts/tech/
 eleventyNavigation:
@@ -8,5 +9,6 @@ eleventyNavigation:
 eleventyImport:
   collections: ["tech"]
 ---
+<h1 class="visually-hidden">{{ title }}</h1>
 {% set postslist = collections.tech | reverse %}
 {% include "postslist.njk" %}

@@ -1,10 +1,14 @@
       <header class="header">
         <div class="header__content">
-          <h1 class="site-title-lowercase">
-            <a href={{ "/" | url }}>
-              {{site.name }}
-            </a>
-          </h1>
+          {% if page.url == "/" %}
+            <h1 class="site-title-lowercase">
+              <a href="{{ "/" | url }}">{{ site.name }}</a>
+            </h1>
+          {% else %}
+            <p class="site-title-lowercase">
+              <a href="{{ "/" | url }}">{{ site.name }}</a>
+            </p>
+          {% endif %}
 
           {% set navPages = collections.all | eleventyNavigation %}
             <nav class="nav">
@@ -25,6 +29,11 @@
                     <a href="{{ item.url | url }}" {{ currentAttribute | safe }} {{ externalAttribute | safe }}>{{ item.title }}</a>
                   </li>
                 {% endfor %}
+                <li class="nav-item">
+                  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                  </button>
+                </li>
               </ul>
             </nav>
 

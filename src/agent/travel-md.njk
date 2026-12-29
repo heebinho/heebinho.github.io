@@ -1,0 +1,20 @@
+---
+permalink: /blog/posts/travel.md
+eleventyExcludeFromCollections: true
+layout: false
+---
+# Travel Blog
+
+> Travel stories and photo journals from around the world.
+
+- HTML version: {{ site.url }}/blog/posts/travel/
+- Site index: {{ site.url }}/llms.txt
+
+## Posts
+
+{%- for post in collections.publishedPosts %}
+  {%- set ptags = post.data.tags | publicTags %}
+  {%- if "travel" in ptags %}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url | markdownUrl }}) ({{ post.date | htmlDateString }}){% if post.data.description %} — {{ post.data.description | safe }}{% endif %}
+  {%- endif %}
+{%- endfor %}

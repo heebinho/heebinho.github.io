@@ -1,0 +1,37 @@
+---
+permalink: /about.md
+eleventyExcludeFromCollections: true
+layout: false
+---
+# About {{ contact.name }}
+
+> {{ site.description }}
+
+- HTML version: {{ site.url }}/about/
+- Occupation: {{ contact.occupation | safe }}
+- Location: {{ contact.location }}
+- Languages:
+{%- for lang in contact.languages %}
+  - {{ lang.name }} ({{ lang.level }})
+{%- endfor %}
+
+## Social Profiles
+
+{%- for item in contact.socialLinks %}
+  {%- if item.name != "goodreads" %}
+- [{{ item.name | capitalize }}]({{ item.url }})
+  {%- endif %}
+{%- endfor %}
+
+## OpenPGP
+
+- End-to-end encrypted email supported via [OpenPGP Web Key Directory]({{ site.url }}/blog/posts/tech/e2e-encryption.md).
+
+## Interests
+
+- Coffee
+- Spicy food
+- Cycling
+- Football
+- Squash
+- Fitness

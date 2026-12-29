@@ -8,6 +8,7 @@
 @import 'footer.css';
 @import 'post-list.css';
 @import 'hero.css';
+@import 'about.css';
 
 .layout-wrapper {
   display: grid;
@@ -28,8 +29,9 @@
 }
 
 .toc {
-    background: #f9f9f9 none repeat scroll 0 0;
-    border: 1px solid #aaa;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
     display: table;
     font-size: 95%;
     margin-bottom: 1em;
@@ -42,7 +44,7 @@
 }
 
 .toc ol li a{
-  color: blue;
+  color: var(--accent);
   text-decoration: none;
 }
 

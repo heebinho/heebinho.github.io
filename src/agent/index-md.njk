@@ -1,0 +1,35 @@
+---
+permalink: /index.md
+eleventyExcludeFromCollections: true
+layout: false
+---
+# {{ site.name }}
+
+> {{ site.description }}
+
+- Author: {{ contact.name }} ({{ contact.occupation | safe }})
+- Location: {{ contact.location }}
+- HTML version: {{ site.url }}/
+- Full LLM index: {{ site.url }}/llms.txt
+
+## Sections
+
+- [Travel Blog]({{ site.url }}/blog/posts/travel.md) ([HTML]({{ site.url }}/blog/posts/travel/))
+- [Tech Blog]({{ site.url }}/blog/posts/tech.md) ([HTML]({{ site.url }}/blog/posts/tech/))
+- [About]({{ site.url }}/about.md) ([HTML]({{ site.url }}/about/))
+
+## Spotlight
+
+{%- for post in collections.front | reverse %}
+  {%- if post.data.title and post.data.layout and post.data.eleventyExcludeFromCollections != true %}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url | markdownUrl }}) ({{ post.date | htmlDateString }}){% if post.data.description %} — {{ post.data.description | safe }}{% endif %}
+  {%- endif %}
+{%- endfor %}
+
+## Feeds & Discovery
+
+- [llms.txt]({{ site.url }}/llms.txt)
+- [llms-full.txt]({{ site.url }}/llms-full.txt)
+- [JSON Feed]({{ site.url }}/feed.json)
+- [Atom Feed]({{ site.url }}/feed.xml)
+- [Sitemap]({{ site.url }}/sitemap.xml)

@@ -1,3 +1,30 @@
+:root,
+:root[data-theme="dark"] {
+  --background: #14161f;
+  --surface: #1a1d2a;
+  --code-bg: #1a1b26;
+  --color: #d5d9e8;
+  --heading-color: #eef1fb;
+  --muted-color: #8f98b3;
+  --accent: #7aa2f7;
+  --border-color: #2a2f42;
+  --code-inline-bg: rgba(122, 162, 247, 0.14);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --background: #ffffff;
+  --surface: #f7f7f8;
+  --code-bg: #f6f6f7;
+  --color: #1f2328;
+  --heading-color: #292929;
+  --muted-color: #666666;
+  --accent: #0e7490;
+  --border-color: #e6e6e6;
+  --code-inline-bg: rgba(14, 116, 144, 0.1);
+  color-scheme: light;
+}
+
 html {
   box-sizing: border-box;
   scroll-behavior: smooth;
@@ -6,6 +33,7 @@ html {
 
 body {
   background-color: var(--background);
+  color: var(--color);
 }
 
 body::-webkit-scrollbar {
@@ -14,7 +42,7 @@ body::-webkit-scrollbar {
 
 body {
   scrollbar-width: thin;
-  scrollbar-color: color-mod(var(--color) alpha(90%)) var(--background);
+  scrollbar-color: var(--muted-color) var(--background);
   height: 100%;
 }
 
@@ -23,7 +51,7 @@ body::-webkit-scrollbar-track {
 }
 
 body::-webkit-scrollbar-thumb {
-  background-color: color-mod(var(--color) alpha(90%));
+  background-color: var(--muted-color);
 }
 
 *,
@@ -61,7 +89,7 @@ img {
 hr {
   width: 100%;
   border: none;
-  background: color-mod(var(--color) a(10%));
+  background: var(--border-color);
   height: 1px;
   margin-top: 2rem;
 }
@@ -101,7 +129,7 @@ table {
   caption-side: bottom;
   overflow-x: auto;
   min-width: 100%;
-  border: 1px solid color-mod(var(--color) alpha(30%));
+  border: 1px solid var(--border-color);
   margin-top: 1rem;
 }
 
@@ -111,7 +139,7 @@ table caption {
 
 td,
 th {
-  border: 1px solid color-mod(var(--color) alpha(30%));
+  border: 1px solid var(--border-color);
   padding: 0.5rem;
   text-align: left;
 }
@@ -166,7 +194,9 @@ pre {
   white-space: pre-wrap;
   tab-size: 2;
   font-size: 0.95rem;
-  border: 1px solid color-mod(var(--color) a(10%));
+  background-color: var(--code-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
   padding: 1rem;
   margin-top: 1rem;
 }
@@ -175,8 +205,8 @@ code,
 kbd {
   color: var(--accent);
   font-feature-settings: normal;
-  background: color-mod(var(--accent) a(20%));
-  color: var(--accent);
+  background: var(--code-inline-bg);
+  border-radius: 4px;
   padding: 1px 6px;
   margin: 0 2px;
   font-size: 0.95rem;
@@ -188,7 +218,7 @@ pre {
   margin-left: auto;
   margin-right: auto;
   scrollbar-width: thin;
-  scrollbar-color: color-mod(var(--color) alpha(80%));
+  scrollbar-color: var(--muted-color) var(--code-bg);
 }
 
 pre::-webkit-scrollbar {
@@ -201,7 +231,7 @@ pre::-webkit-scrollbar-track {
 }
 
 pre::-webkit-scrollbar-thumb {
-  background-color: color-mod(var(--color) alpha(80%));
+  background-color: var(--muted-color);
 }
 
 pre,
